@@ -995,8 +995,8 @@ func NewConnector(interfaceID string, creds connector.Credentials, config map[st
 	)
 
 	switch interfaceID {
-	case "token":
-		authFn, err = authEditorToken(creds)
+	case "oauth":
+		authFn, err = authEditorOauth(creds)
 	default:
 		return nil, fmt.Errorf("%w: %q", errInterfaceNotConfigured, interfaceID)
 	}
@@ -1026,14 +1026,14 @@ func resolveBaseURL(config map[string]string) string {
 	return "https://apidemo.egnyte.com/pubapi"
 }
 
-func authEditorToken(creds connector.Credentials) (func(context.Context, *http.Request) error, error) {
+func authEditorOauth(creds connector.Credentials) (func(context.Context, *http.Request) error, error) {
 	bc, ok := creds.(connector.BearerCredentials)
 	if !ok {
-		return nil, fmt.Errorf("egnyte: interface %q: %w: got %T, want connector.BearerCredentials", "token", connector.ErrCredentialType, creds)
+		return nil, fmt.Errorf("egnyte: interface %q: %w: got %T, want connector.BearerCredentials", "oauth", connector.ErrCredentialType, creds)
 	}
 
 	if bc.Token == "" {
-		return nil, fmt.Errorf("egnyte: interface %q: %w: empty token", "token", connector.ErrMissingCredential)
+		return nil, fmt.Errorf("egnyte: interface %q: %w: empty token", "oauth", connector.ErrMissingCredential)
 	}
 
 	return func(_ context.Context, req *http.Request) error {
@@ -1048,7 +1048,7 @@ func authEditorToken(creds connector.Credentials) (func(context.Context, *http.R
 // for interfaces that need none.
 func BuildCredentials(interfaceID string, stored map[string]string) (connector.Credentials, error) {
 	switch interfaceID {
-	case "token":
+	case "oauth":
 		secret, err := storedCredential(stored, interfaceID, "access_token")
 		if err != nil {
 			return nil, err

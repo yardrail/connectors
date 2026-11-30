@@ -4,8 +4,8 @@ connector:
   description: Manage files, folders, and permissions in Egnyte.
 
 interfaces:
-  - id: token
-    name: Access Token
+  - id: oauth
+    name: Egnyte OAuth
     protocol: rest
     auth_method: oauth2_user
     auth_scope: org
