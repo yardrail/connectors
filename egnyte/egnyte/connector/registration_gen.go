@@ -13,8 +13,8 @@ func Register() connector.Registration {
 			Description: "Manage files, folders, and permissions in Egnyte.",
 			Interfaces: []connector.Interface{
 				{
-					ID:         "token",
-					Name:       "Access Token",
+					ID:         "oauth",
+					Name:       "Egnyte OAuth",
 					Protocol:   connector.ProtocolREST,
 					AuthMethod: connector.AuthMethodOAuth2User,
 					DependsOn:  nil,
