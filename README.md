@@ -18,12 +18,18 @@ This repo also holds the API specs and codegen tools used to produce those packa
 | Egnyte | `egnyte/egnyte` | `github.com/yardrail/connectors/egnyte/egnyte` | 178 | 80 / 61 / 243 |
 | Eventbrite | `eventbrite/eventbrite` | `github.com/yardrail/connectors/eventbrite/eventbrite` | 102 | 28 / 3 / 278 |
 | Fireflies | `fireflies/fireflies` | `github.com/yardrail/connectors/fireflies/fireflies` | — | — |
+| Google Calendar | `google/calendar` | `github.com/yardrail/connectors/google/calendar` | — | — |
+| Google Drive | `google/drive` | `github.com/yardrail/connectors/google/drive` | — | — |
+| Gmail | `google/gmail` | `github.com/yardrail/connectors/google/gmail` | — | — |
+| Google Sheets | `google/sheets` | `github.com/yardrail/connectors/google/sheets` | — | — |
+| Google Tasks | `google/tasks` | `github.com/yardrail/connectors/google/tasks` | — | — |
+| YouTube | `google/youtube` | `github.com/yardrail/connectors/google/youtube` | — | — |
 | HubSpot CRM Contacts | `hubspot/crm-contacts` | `github.com/yardrail/connectors/hubspot/crm-contacts` | 13 | 10 / 3 / 4 |
 | Mailchimp | `mailchimp/marketing` | `github.com/yardrail/connectors/mailchimp/marketing` | 298 | 297 / 0 / 11 |
 | Microsoft Outlook | `microsoft/outlook` | `github.com/yardrail/connectors/microsoft/outlook` | — | 0 / 0 / 1 |
 | monday.com | `monday/monday` | `github.com/yardrail/connectors/monday/monday` | — | — |
 | Notion | `notion/notion` | `github.com/yardrail/connectors/notion/notion` | 9 | 11 / 3 / 11 |
-| officernd | `officernd/officernd` | `github.com/yardrail/connectors/officernd/officernd` | 161 | 206 / 120 / 179 |
+| OfficeRnD | `officernd/officernd` | `github.com/yardrail/connectors/officernd/officernd` | 161 | 206 / 120 / 179 |
 | QuickBooks Online Accounting | `quickbooks/account` | `github.com/yardrail/connectors/quickbooks/account` | 90 | 0 / 0 / 192 |
 | Slack | `slack/slack` | `github.com/yardrail/connectors/slack/slack` | 174 | 91 / 25 / 49 |
 | Stripe | `stripe/stripe` | `github.com/yardrail/connectors/stripe/stripe` | 611 | 617 / 422 / 1237 |
