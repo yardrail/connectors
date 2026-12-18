@@ -73,7 +73,7 @@ func (ic *InterfaceClient) dispatchActivateMspTrialWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.activate-msp-trial: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.activate-msp-trial: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -97,7 +97,7 @@ func (ic *InterfaceClient) dispatchAddCommentWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.add-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.add-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -135,7 +135,7 @@ func (ic *InterfaceClient) dispatchAddDocumentWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.add-document: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.add-document: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -159,7 +159,7 @@ func (ic *InterfaceClient) dispatchAdvancedSearchV1WithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.advanced-search-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.advanced-search-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -190,7 +190,7 @@ func (ic *InterfaceClient) dispatchAllocateMspDomainPowerUsersWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.allocate-msp-domain-power-users: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.allocate-msp-domain-power-users: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -221,7 +221,7 @@ func (ic *InterfaceClient) dispatchAskAgentWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.ask-agent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.ask-agent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -245,7 +245,7 @@ func (ic *InterfaceClient) dispatchAskAssistantWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.ask-assistant: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.ask-assistant: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -269,7 +269,7 @@ func (ic *InterfaceClient) dispatchAskCopilotWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.ask-copilot: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.ask-copilot: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -300,7 +300,7 @@ func (ic *InterfaceClient) dispatchAskDocumentWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.ask-document: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.ask-document: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -331,7 +331,7 @@ func (ic *InterfaceClient) dispatchAskKbWithResponse(ctx context.Context, _ map[
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.ask-kb: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.ask-kb: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -362,7 +362,7 @@ func (ic *InterfaceClient) dispatchCancelSignatureRequestWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.cancel-signature-request: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.cancel-signature-request: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -386,7 +386,7 @@ func (ic *InterfaceClient) dispatchCancelWorkflowWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.cancel-workflow: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.cancel-workflow: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -410,7 +410,7 @@ func (ic *InterfaceClient) dispatchCheckAuditReportStatusWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.check-audit-report-status: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.check-audit-report-status: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -435,7 +435,7 @@ func (ic *InterfaceClient) dispatchCompleteWebhookTaskWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.complete-webhook-task: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.complete-webhook-task: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -459,7 +459,7 @@ func (ic *InterfaceClient) dispatchCreateBookmarkWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-bookmark: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-bookmark: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -483,7 +483,7 @@ func (ic *InterfaceClient) dispatchCreateConfigurationSettingsAuditReportWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-configuration-settings-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-configuration-settings-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -507,7 +507,7 @@ func (ic *InterfaceClient) dispatchCreateEtmfAuditReportWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-etmf-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-etmf-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -531,7 +531,7 @@ func (ic *InterfaceClient) dispatchCreateFileAuditReportWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-file-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-file-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -555,7 +555,7 @@ func (ic *InterfaceClient) dispatchCreateGroupProvisioningAuditReportWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-group-provisioning-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-group-provisioning-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -579,7 +579,7 @@ func (ic *InterfaceClient) dispatchCreateLoginAuditReportWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-login-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-login-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -603,7 +603,7 @@ func (ic *InterfaceClient) dispatchCreateMspTrialWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-msp-trial: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-msp-trial: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -627,7 +627,7 @@ func (ic *InterfaceClient) dispatchCreateMspWebhookWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-msp-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-msp-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -651,7 +651,7 @@ func (ic *InterfaceClient) dispatchCreatePermissionsAuditReportWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-permissions-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-permissions-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -675,7 +675,7 @@ func (ic *InterfaceClient) dispatchCreateQualityDocsAuditReportWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-quality-docs-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-quality-docs-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -699,7 +699,7 @@ func (ic *InterfaceClient) dispatchCreateQualityDocsCategoriesAuditReportWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-quality-docs-categories-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-quality-docs-categories-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -723,7 +723,7 @@ func (ic *InterfaceClient) dispatchCreateQualityDocsCoursesAuditReportWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-quality-docs-courses-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-quality-docs-courses-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -747,7 +747,7 @@ func (ic *InterfaceClient) dispatchCreateScimGroupWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-scim-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-scim-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -771,7 +771,7 @@ func (ic *InterfaceClient) dispatchCreateScimUserWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-scim-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-scim-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -795,7 +795,7 @@ func (ic *InterfaceClient) dispatchCreateSignatureRequestWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-signature-request: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-signature-request: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -819,7 +819,7 @@ func (ic *InterfaceClient) dispatchCreateSnapshotRestoreAuditReportWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-snapshot-restore-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-snapshot-restore-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -843,7 +843,7 @@ func (ic *InterfaceClient) dispatchCreateSyncWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-sync: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-sync: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -867,7 +867,7 @@ func (ic *InterfaceClient) dispatchCreateUploadRequestWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-upload-request: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-upload-request: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -891,7 +891,7 @@ func (ic *InterfaceClient) dispatchCreateUploadRequestsAuditReportWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-upload-requests-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-upload-requests-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -915,7 +915,7 @@ func (ic *InterfaceClient) dispatchCreateUserWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -939,7 +939,7 @@ func (ic *InterfaceClient) dispatchCreateUserProvisioningAuditReportWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-user-provisioning-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-user-provisioning-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -963,7 +963,7 @@ func (ic *InterfaceClient) dispatchCreateWorkflowWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-workflow: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-workflow: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -987,7 +987,7 @@ func (ic *InterfaceClient) dispatchCreateWorkflowAuditReportWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-workflow-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-workflow-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1011,7 +1011,7 @@ func (ic *InterfaceClient) dispatchCreateWorkflowTemplatesAuditReportWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-workflow-templates-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-workflow-templates-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1035,7 +1035,7 @@ func (ic *InterfaceClient) dispatchCreateWorkspaceWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.create-workspace: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.create-workspace: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1059,7 +1059,7 @@ func (ic *InterfaceClient) dispatchDeleteBookmarkWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-bookmark: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-bookmark: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1083,7 +1083,7 @@ func (ic *InterfaceClient) dispatchDeleteCommentWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1107,7 +1107,7 @@ func (ic *InterfaceClient) dispatchDeleteMspWebhookWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-msp-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-msp-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1131,7 +1131,7 @@ func (ic *InterfaceClient) dispatchDeleteScimGroupWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-scim-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-scim-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1155,7 +1155,7 @@ func (ic *InterfaceClient) dispatchDeleteScimUserWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-scim-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-scim-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1179,7 +1179,7 @@ func (ic *InterfaceClient) dispatchDeleteUserWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1203,7 +1203,7 @@ func (ic *InterfaceClient) dispatchDeleteWebhookWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.delete-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.delete-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1228,7 +1228,7 @@ func (ic *InterfaceClient) dispatchGetAgentAskStatusWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-agent-ask-status: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-agent-ask-status: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1259,7 +1259,7 @@ func (ic *InterfaceClient) dispatchGetAssistantStatusWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-assistant-status: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-assistant-status: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1283,7 +1283,7 @@ func (ic *InterfaceClient) dispatchGetBookmarkWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-bookmark: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-bookmark: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1307,7 +1307,7 @@ func (ic *InterfaceClient) dispatchGetCommentWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1338,7 +1338,7 @@ func (ic *InterfaceClient) dispatchGetEffectivePermissionsForUserWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-effective-permissions-for-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-effective-permissions-for-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1369,7 +1369,7 @@ func (ic *InterfaceClient) dispatchGetFolderPermissionsV1WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-folder-permissions-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-folder-permissions-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1393,7 +1393,7 @@ func (ic *InterfaceClient) dispatchGetFolderPermissionsV2WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-folder-permissions-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-folder-permissions-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1417,7 +1417,7 @@ func (ic *InterfaceClient) dispatchGetMspDomainWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-msp-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-msp-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1448,7 +1448,7 @@ func (ic *InterfaceClient) dispatchGetMspPowerUsersQuoteWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-msp-power-users-quote: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-msp-power-users-quote: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1472,7 +1472,7 @@ func (ic *InterfaceClient) dispatchGetMspTenantWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-msp-tenant: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-msp-tenant: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1496,7 +1496,7 @@ func (ic *InterfaceClient) dispatchGetMspWebhookWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-msp-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-msp-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1520,7 +1520,7 @@ func (ic *InterfaceClient) dispatchGetProjectDetailsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-project-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-project-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1544,7 +1544,7 @@ func (ic *InterfaceClient) dispatchGetScimGroupWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-scim-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-scim-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1568,7 +1568,7 @@ func (ic *InterfaceClient) dispatchGetScimUserWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-scim-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-scim-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1585,7 +1585,7 @@ func (ic *InterfaceClient) dispatchGetSettingsWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1609,7 +1609,7 @@ func (ic *InterfaceClient) dispatchGetSfdcFolderMapWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-sfdc-folder-map: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-sfdc-folder-map: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1633,7 +1633,7 @@ func (ic *InterfaceClient) dispatchGetSignTemplateWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-sign-template: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-sign-template: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1650,7 +1650,7 @@ func (ic *InterfaceClient) dispatchGetTrashTotalCountWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-trash-total-count: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-trash-total-count: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1674,7 +1674,7 @@ func (ic *InterfaceClient) dispatchGetUserWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1698,7 +1698,7 @@ func (ic *InterfaceClient) dispatchGetUserDetailsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-user-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-user-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1729,7 +1729,7 @@ func (ic *InterfaceClient) dispatchGetUserLogsWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-user-logs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-user-logs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1746,7 +1746,7 @@ func (ic *InterfaceClient) dispatchGetUserinfoWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-userinfo: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-userinfo: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1763,7 +1763,7 @@ func (ic *InterfaceClient) dispatchGetUsersListWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-users-list: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-users-list: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1787,7 +1787,7 @@ func (ic *InterfaceClient) dispatchGetWebhookDetailsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-webhook-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-webhook-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1811,7 +1811,7 @@ func (ic *InterfaceClient) dispatchGetWebhookStatusWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-webhook-status: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-webhook-status: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1835,7 +1835,7 @@ func (ic *InterfaceClient) dispatchGetWorkflowWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.get-workflow: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.get-workflow: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1859,7 +1859,7 @@ func (ic *InterfaceClient) dispatchHybridSearchWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.hybrid-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.hybrid-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1883,7 +1883,7 @@ func (ic *InterfaceClient) dispatchImportDocumentWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.import-document: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.import-document: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1907,7 +1907,7 @@ func (ic *InterfaceClient) dispatchImportTrainingAssignmentWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.import-training-assignment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.import-training-assignment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1931,7 +1931,7 @@ func (ic *InterfaceClient) dispatchListAgentsWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-agents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-agents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1962,7 +1962,7 @@ func (ic *InterfaceClient) dispatchListArtifactsWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-artifacts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-artifacts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1986,7 +1986,7 @@ func (ic *InterfaceClient) dispatchListBookmarksWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-bookmarks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-bookmarks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2010,7 +2010,7 @@ func (ic *InterfaceClient) dispatchListCommentsWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-comments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-comments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2048,7 +2048,7 @@ func (ic *InterfaceClient) dispatchListDocumentsWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-documents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-documents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2072,7 +2072,7 @@ func (ic *InterfaceClient) dispatchListFilingLevelsWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-filing-levels: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-filing-levels: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2096,7 +2096,7 @@ func (ic *InterfaceClient) dispatchListKbWithResponse(ctx context.Context, _ map
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-kb: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-kb: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2120,7 +2120,7 @@ func (ic *InterfaceClient) dispatchListMspDomainsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-msp-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-msp-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2137,7 +2137,7 @@ func (ic *InterfaceClient) dispatchListMspPlansWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-msp-plans: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-msp-plans: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2161,7 +2161,7 @@ func (ic *InterfaceClient) dispatchListMspTenantsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-msp-tenants: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-msp-tenants: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2178,7 +2178,7 @@ func (ic *InterfaceClient) dispatchListMspWebhooksWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-msp-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-msp-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2202,7 +2202,7 @@ func (ic *InterfaceClient) dispatchListMySignatureRequestsWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-my-signature-requests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-my-signature-requests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2226,7 +2226,7 @@ func (ic *InterfaceClient) dispatchListProcoreProjectsWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-procore-projects: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-procore-projects: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2250,7 +2250,7 @@ func (ic *InterfaceClient) dispatchListProjectFoldersWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-project-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-project-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2274,7 +2274,7 @@ func (ic *InterfaceClient) dispatchListScimGroupsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-scim-groups: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-scim-groups: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2298,7 +2298,7 @@ func (ic *InterfaceClient) dispatchListScimUsersWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-scim-users: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-scim-users: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2322,7 +2322,7 @@ func (ic *InterfaceClient) dispatchListSentSignatureRequestsWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-sent-signature-requests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-sent-signature-requests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2346,7 +2346,7 @@ func (ic *InterfaceClient) dispatchListSignTemplatesWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-sign-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-sign-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2363,7 +2363,7 @@ func (ic *InterfaceClient) dispatchListStudiesWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-studies: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-studies: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2380,7 +2380,7 @@ func (ic *InterfaceClient) dispatchListSyncedProjectsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-synced-projects: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-synced-projects: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2404,7 +2404,7 @@ func (ic *InterfaceClient) dispatchListTasksWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-tasks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-tasks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2428,7 +2428,7 @@ func (ic *InterfaceClient) dispatchListTrashV1WithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-trash-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-trash-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2452,7 +2452,7 @@ func (ic *InterfaceClient) dispatchListTrashV2WithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-trash-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-trash-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2469,7 +2469,7 @@ func (ic *InterfaceClient) dispatchListUploadRequestTemplatesWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-upload-request-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-upload-request-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2493,7 +2493,7 @@ func (ic *InterfaceClient) dispatchListUsersWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-users: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-users: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2510,7 +2510,7 @@ func (ic *InterfaceClient) dispatchListUsersV1WithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-users-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-users-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2527,7 +2527,7 @@ func (ic *InterfaceClient) dispatchListWebhooksWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2551,7 +2551,7 @@ func (ic *InterfaceClient) dispatchListWorkflowsWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-workflows: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-workflows: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2568,7 +2568,7 @@ func (ic *InterfaceClient) dispatchListWorkspacesWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.list-workspaces: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.list-workspaces: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2592,7 +2592,7 @@ func (ic *InterfaceClient) dispatchMarkFolderAsProjectWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.mark-folder-as-project: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.mark-folder-as-project: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2616,7 +2616,7 @@ func (ic *InterfaceClient) dispatchNavigatePostV1WithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.navigate-post-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.navigate-post-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2640,7 +2640,7 @@ func (ic *InterfaceClient) dispatchNavigatePostV2WithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.navigate-post-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.navigate-post-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2664,7 +2664,7 @@ func (ic *InterfaceClient) dispatchNotesDeleteByIdV1WithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.notes-delete-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.notes-delete-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2688,7 +2688,7 @@ func (ic *InterfaceClient) dispatchNotesGetByIdV1WithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.notes-get-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.notes-get-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2719,7 +2719,7 @@ func (ic *InterfaceClient) dispatchPatchScimGroupWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.patch-scim-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.patch-scim-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2750,7 +2750,7 @@ func (ic *InterfaceClient) dispatchPatchScimUserWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.patch-scim-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.patch-scim-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2782,7 +2782,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteFsByIdV1WithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2813,7 +2813,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteFsV1WithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2844,7 +2844,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteFsV2WithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-fs-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2868,7 +2868,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteGroupsByIdV2WithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-groups-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-groups-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2892,7 +2892,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteLinksByIdV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-links-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-links-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2916,7 +2916,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteLinksByIdV2WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-links-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-links-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2948,7 +2948,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteMetadataKeyV1WithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-metadata-key-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-metadata-key-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2979,7 +2979,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteNamespaceV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-namespace-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-namespace-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3010,7 +3010,7 @@ func (ic *InterfaceClient) dispatchPortalProdDeleteProjectCustomFieldV1WithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-delete-project-custom-field-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-delete-project-custom-field-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3027,7 +3027,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetEventsCursorV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-events-cursor-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-events-cursor-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3051,7 +3051,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetEventsV1WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-events-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-events-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3075,7 +3075,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetEventsV2WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-events-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-events-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3100,7 +3100,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFileMetadataV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-file-metadata-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-file-metadata-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3125,7 +3125,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFolderMetadataV1WithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-folder-metadata-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-folder-metadata-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3157,7 +3157,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsByIdV1WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3188,7 +3188,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsContentByIdV1WithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-content-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-content-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -3224,7 +3224,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsContentByPathV1WithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-content-by-path-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-content-by-path-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -3253,7 +3253,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsFolderStatsV1WithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-folder-stats-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-folder-stats-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3284,7 +3284,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsV1WithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3315,7 +3315,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetFsV2WithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-fs-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3339,7 +3339,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetGroupsByIdV2WithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-groups-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-groups-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3363,7 +3363,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetGroupsV2WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-groups-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-groups-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3387,7 +3387,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetInsightsFilesV1WithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-insights-files-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-insights-files-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3411,7 +3411,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetLinksByIdV1WithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-links-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-links-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3435,7 +3435,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetLinksByIdV2WithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-links-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-links-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3459,7 +3459,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetLinksV1WithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-links-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-links-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3483,7 +3483,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetLinksV2WithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-links-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-links-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3507,7 +3507,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetNamespaceV1WithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-namespace-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-namespace-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3531,7 +3531,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetNamespacesV1WithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-namespaces-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-namespaces-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3548,7 +3548,7 @@ func (ic *InterfaceClient) dispatchPortalProdGetProjectCustomFieldsV1WithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-get-project-custom-fields-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-get-project-custom-fields-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3579,7 +3579,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchFolderOptionsV1WithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-folder-options-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-folder-options-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3610,7 +3610,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchGroupsByIdV2WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-groups-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-groups-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3643,7 +3643,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchMetadataKeyDataV1WithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-key-data-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-key-data-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3675,7 +3675,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchMetadataKeyV1WithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-key-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-key-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3713,7 +3713,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchMetadataKeysDataV1WithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-keys-data-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-metadata-keys-data-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3744,7 +3744,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchNamespaceV1WithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-namespace-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-namespace-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3776,7 +3776,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchProjectCustomFieldDataV1WithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-project-custom-field-data-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-project-custom-field-data-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3807,7 +3807,7 @@ func (ic *InterfaceClient) dispatchPortalProdPatchProjectCustomFieldV1WithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-patch-project-custom-field-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-patch-project-custom-field-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3839,7 +3839,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsByIdV1WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3887,7 +3887,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsContentByPathV1WithBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-by-path-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-by-path-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3942,7 +3942,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsContentChunkedByIdV1WithBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-chunked-by-id-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-chunked-by-id-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3997,7 +3997,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsContentChunkedByPathV1WithBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-chunked-by-path-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-content-chunked-by-path-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4028,7 +4028,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsV1WithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4059,7 +4059,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostFsV2WithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-fs-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4083,7 +4083,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostGroupsV2WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-groups-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-groups-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4107,7 +4107,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostLinksV1WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-links-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-links-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4131,7 +4131,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostLinksV2WithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-links-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-links-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4162,7 +4162,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostMetadataKeyV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-metadata-key-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-metadata-key-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4186,7 +4186,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostNamespaceV1WithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-namespace-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-namespace-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4210,7 +4210,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostProjectCustomFieldV1WithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-project-custom-field-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-project-custom-field-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4234,7 +4234,7 @@ func (ic *InterfaceClient) dispatchPortalProdPostSearchMetadataV1WithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-post-search-metadata-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-post-search-metadata-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4266,7 +4266,7 @@ func (ic *InterfaceClient) dispatchPortalProdPutFileMetadataV1WithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-put-file-metadata-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-put-file-metadata-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4298,7 +4298,7 @@ func (ic *InterfaceClient) dispatchPortalProdPutFolderMetadataV1WithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-put-folder-metadata-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-put-folder-metadata-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4329,7 +4329,7 @@ func (ic *InterfaceClient) dispatchPortalProdPutGroupsByIdV2WithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.portal-prod-put-groups-by-id-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.portal-prod-put-groups-by-id-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4360,7 +4360,7 @@ func (ic *InterfaceClient) dispatchPurchaseMspPowerUsersWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.purchase-msp-power-users: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.purchase-msp-power-users: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4384,7 +4384,7 @@ func (ic *InterfaceClient) dispatchRegisterWebhookWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.register-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.register-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4408,7 +4408,7 @@ func (ic *InterfaceClient) dispatchRemoveSyncWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.remove-sync: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.remove-sync: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4439,7 +4439,7 @@ func (ic *InterfaceClient) dispatchReplaceScimGroupWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.replace-scim-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.replace-scim-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4470,7 +4470,7 @@ func (ic *InterfaceClient) dispatchReplaceScimUserWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.replace-scim-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.replace-scim-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4502,7 +4502,7 @@ func (ic *InterfaceClient) dispatchRetrieveAuditReportWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.retrieve-audit-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.retrieve-audit-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4526,7 +4526,7 @@ func (ic *InterfaceClient) dispatchRevokeTokenWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.revoke-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.revoke-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4550,7 +4550,7 @@ func (ic *InterfaceClient) dispatchSearchV1GetWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.search-v1-get: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.search-v1-get: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4574,7 +4574,7 @@ func (ic *InterfaceClient) dispatchSearchV2PostWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.search-v2-post: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.search-v2-post: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4605,7 +4605,7 @@ func (ic *InterfaceClient) dispatchSetFolderPermissionsV1WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.set-folder-permissions-v1: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.set-folder-permissions-v1: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4636,7 +4636,7 @@ func (ic *InterfaceClient) dispatchSetFolderPermissionsV2WithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.set-folder-permissions-v2: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.set-folder-permissions-v2: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4667,7 +4667,7 @@ func (ic *InterfaceClient) dispatchSetWebhookStatusWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.set-webhook-status: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.set-webhook-status: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4691,7 +4691,7 @@ func (ic *InterfaceClient) dispatchStreamAuditEventsGetWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.stream-audit-events-get: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.stream-audit-events-get: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4715,7 +4715,7 @@ func (ic *InterfaceClient) dispatchStreamAuditEventsPostWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.stream-audit-events-post: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.stream-audit-events-post: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4746,7 +4746,7 @@ func (ic *InterfaceClient) dispatchSummarizeDocumentWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.summarize-document: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.summarize-document: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4770,7 +4770,7 @@ func (ic *InterfaceClient) dispatchSyncedProjectsDetailsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.synced-projects-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.synced-projects-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4794,7 +4794,7 @@ func (ic *InterfaceClient) dispatchTrashActionWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.trash-action: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.trash-action: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4825,7 +4825,7 @@ func (ic *InterfaceClient) dispatchUpdateMspWebhookWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.update-msp-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.update-msp-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4856,7 +4856,7 @@ func (ic *InterfaceClient) dispatchUpdateSyncWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.update-sync: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.update-sync: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4887,7 +4887,7 @@ func (ic *InterfaceClient) dispatchUpdateUserWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.update-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.update-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4918,7 +4918,7 @@ func (ic *InterfaceClient) dispatchUpdateWebhookWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.update-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.update-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4935,7 +4935,7 @@ func (ic *InterfaceClient) dispatchWhoamiWithResponse(ctx context.Context, _ map
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("egnyte.whoami: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("egnyte.whoami: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

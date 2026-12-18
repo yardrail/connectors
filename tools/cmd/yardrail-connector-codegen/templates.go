@@ -886,7 +886,7 @@ func (ic *InterfaceClient) dispatch{{.MethodName}}(ctx context.Context, {{if use
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("{{$.ConnectorID}}.{{$m.Name}}: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("{{$.ConnectorID}}.{{$m.Name}}: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 {{if isBinaryResponse $.Spec $m.Name}}
 	var respContentType string

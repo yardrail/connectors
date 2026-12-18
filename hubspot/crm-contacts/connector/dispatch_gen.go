@@ -60,7 +60,7 @@ func (ic *InterfaceClient) dispatchDeletecrmv3objectscontactsContactIdArchiveWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.deletecrmv3objectscontacts-contact-id-archive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.deletecrmv3objectscontacts-contact-id-archive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -91,7 +91,7 @@ func (ic *InterfaceClient) dispatchGetcrmv3objectscontactsContactIdGetByIdWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.getcrmv3objectscontacts-contact-id-get-by-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.getcrmv3objectscontacts-contact-id-get-by-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -115,7 +115,7 @@ func (ic *InterfaceClient) dispatchGetcrmv3objectscontactsGetPageWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.getcrmv3objectscontacts-get-page: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.getcrmv3objectscontacts-get-page: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -153,7 +153,7 @@ func (ic *InterfaceClient) dispatchPatchcrmv3objectscontactsContactIdUpdateWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.patchcrmv3objectscontacts-contact-id-update: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.patchcrmv3objectscontacts-contact-id-update: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -177,7 +177,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsCreateWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontacts-create: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontacts-create: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -201,7 +201,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsbatcharchiveArchiveWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatcharchive-archive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatcharchive-archive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -225,7 +225,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsbatchcreateCreateWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchcreate-create: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchcreate-create: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -256,7 +256,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsbatchreadReadWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchread-read: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchread-read: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -280,7 +280,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsbatchupdateUpdateWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchupdate-update: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchupdate-update: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -304,7 +304,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsbatchupsertUpsertWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchupsert-upsert: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsbatchupsert-upsert: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -328,7 +328,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsgdprDeletePurgeWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsgdpr-delete-purge: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsgdpr-delete-purge: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -352,7 +352,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactsmergeMergeWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsmerge-merge: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactsmerge-merge: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -376,7 +376,7 @@ func (ic *InterfaceClient) dispatchPostcrmv3objectscontactssearchDoSearchWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactssearch-do-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("hubspot-crm-contacts.postcrmv3objectscontactssearch-do-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

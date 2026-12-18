@@ -69,7 +69,7 @@ func (ic *InterfaceClient) dispatchAddATicketClassToTicketGroupsWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.add-a-ticket-class-to-ticket-groups: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.add-a-ticket-class-to-ticket-groups: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -93,7 +93,7 @@ func (ic *InterfaceClient) dispatchCalculateItemsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.calculate-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.calculate-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -117,7 +117,7 @@ func (ic *InterfaceClient) dispatchCancelAnEventWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.cancel-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.cancel-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -141,7 +141,7 @@ func (ic *InterfaceClient) dispatchCategoryByIDWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.category-by-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.category-by-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -172,7 +172,7 @@ func (ic *InterfaceClient) dispatchCopyAnEventWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.copy-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.copy-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -203,7 +203,7 @@ func (ic *InterfaceClient) dispatchCreateACustomQuestionForAnEventWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-custom-question-for-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-custom-question-for-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -234,7 +234,7 @@ func (ic *InterfaceClient) dispatchCreateADefaultQuestionForAnEventWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-default-question-for-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-default-question-for-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -265,7 +265,7 @@ func (ic *InterfaceClient) dispatchCreateADiscountWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -296,7 +296,7 @@ func (ic *InterfaceClient) dispatchCreateATeamWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-team: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-team: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -321,7 +321,7 @@ func (ic *InterfaceClient) dispatchCreateATicketClassWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-ticket-class: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-ticket-class: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -352,7 +352,7 @@ func (ic *InterfaceClient) dispatchCreateATicketGroupWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-ticket-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-ticket-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -383,7 +383,7 @@ func (ic *InterfaceClient) dispatchCreateAVenueWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-a-venue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-a-venue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -414,7 +414,7 @@ func (ic *InterfaceClient) dispatchCreateAnEventWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -445,7 +445,7 @@ func (ic *InterfaceClient) dispatchCreateAnEventScheduleWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-an-event-schedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-an-event-schedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -476,7 +476,7 @@ func (ic *InterfaceClient) dispatchCreateSeatMapForEventWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-seat-map-for-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-seat-map-for-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -507,7 +507,7 @@ func (ic *InterfaceClient) dispatchCreateTextOverridesWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-text-overrides: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-text-overrides: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -538,7 +538,7 @@ func (ic *InterfaceClient) dispatchCreateWebhooksByOrganizationIDWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-webhooks-by-organization-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-webhooks-by-organization-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -562,7 +562,7 @@ func (ic *InterfaceClient) dispatchCreateWebhooksDeprecatedWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.create-webhooks-deprecated: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.create-webhooks-deprecated: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -587,7 +587,7 @@ func (ic *InterfaceClient) dispatchDeleteACustomQuestionForAnEventWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-a-custom-question-for-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-a-custom-question-for-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -611,7 +611,7 @@ func (ic *InterfaceClient) dispatchDeleteADiscountWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-a-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-a-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -635,7 +635,7 @@ func (ic *InterfaceClient) dispatchDeleteATicketGroupWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-a-ticket-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-a-ticket-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -659,7 +659,7 @@ func (ic *InterfaceClient) dispatchDeleteAnEventWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -684,7 +684,7 @@ func (ic *InterfaceClient) dispatchDeleteAnInventoryTierWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-an-inventory-tier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-an-inventory-tier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -709,7 +709,7 @@ func (ic *InterfaceClient) dispatchDeleteDefaultQuestionByIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-default-question-by-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-default-question-by-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -733,7 +733,7 @@ func (ic *InterfaceClient) dispatchDeleteWebhookByIDWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.delete-webhook-by-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.delete-webhook-by-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -758,7 +758,7 @@ func (ic *InterfaceClient) dispatchGetCustomQuestionByIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.get-custom-question-by-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.get-custom-question-by-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -783,7 +783,7 @@ func (ic *InterfaceClient) dispatchGetDefaultQuestionByIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.get-default-question-by-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.get-default-question-by-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -807,7 +807,7 @@ func (ic *InterfaceClient) dispatchGetRefundRetentionPolicyWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.get-refund-retention-policy: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.get-refund-retention-policy: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -831,7 +831,7 @@ func (ic *InterfaceClient) dispatchListAttendeesByEventWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-attendees-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-attendees-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -855,7 +855,7 @@ func (ic *InterfaceClient) dispatchListAttendeesByOrganizationWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-attendees-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-attendees-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -880,7 +880,7 @@ func (ic *InterfaceClient) dispatchListAttendeesByTeamWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-attendees-by-team: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-attendees-by-team: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -904,7 +904,7 @@ func (ic *InterfaceClient) dispatchListByEventWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -928,7 +928,7 @@ func (ic *InterfaceClient) dispatchListCustomQuestionsByEventWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-custom-questions-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-custom-questions-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -952,7 +952,7 @@ func (ic *InterfaceClient) dispatchListDefaultQuestionsByEventWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-default-questions-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-default-questions-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -983,7 +983,7 @@ func (ic *InterfaceClient) dispatchListEventsByOrganizationWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-events-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-events-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1007,7 +1007,7 @@ func (ic *InterfaceClient) dispatchListEventsBySeriesWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-events-by-series: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-events-by-series: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1031,7 +1031,7 @@ func (ic *InterfaceClient) dispatchListEventsByVenueWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-events-by-venue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-events-by-venue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1048,7 +1048,7 @@ func (ic *InterfaceClient) dispatchListFormatsWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-formats: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-formats: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1072,7 +1072,7 @@ func (ic *InterfaceClient) dispatchListInventoryTiersByEventWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-inventory-tiers-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-inventory-tiers-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1096,7 +1096,7 @@ func (ic *InterfaceClient) dispatchListMembersOfAnOrganizationWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-members-of-an-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-members-of-an-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1113,7 +1113,7 @@ func (ic *InterfaceClient) dispatchListOfCategoriesWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-of-categories: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-of-categories: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1130,7 +1130,7 @@ func (ic *InterfaceClient) dispatchListOfSubcategoriesWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-of-subcategories: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-of-subcategories: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1147,7 +1147,7 @@ func (ic *InterfaceClient) dispatchListOfWebhooksDeprecationWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-of-webhooks-deprecation: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-of-webhooks-deprecation: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1171,7 +1171,7 @@ func (ic *InterfaceClient) dispatchListOrdersByEventIDWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-orders-by-event-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-orders-by-event-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1195,7 +1195,7 @@ func (ic *InterfaceClient) dispatchListOrdersByOrganizationIDWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-orders-by-organization-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-orders-by-organization-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1219,7 +1219,7 @@ func (ic *InterfaceClient) dispatchListOrdersByUserIDWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-orders-by-user-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-orders-by-user-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1243,7 +1243,7 @@ func (ic *InterfaceClient) dispatchListOrganizationsByUserWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-organizations-by-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-organizations-by-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1267,7 +1267,7 @@ func (ic *InterfaceClient) dispatchListPricingWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-pricing: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-pricing: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1291,7 +1291,7 @@ func (ic *InterfaceClient) dispatchListRolesByOrganizationWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-roles-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-roles-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1322,7 +1322,7 @@ func (ic *InterfaceClient) dispatchListSeatMapsByOrganizationWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-seat-maps-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-seat-maps-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1346,7 +1346,7 @@ func (ic *InterfaceClient) dispatchListTicketClassesAvailableForSaleByEventWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-ticket-classes-available-for-sale-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-ticket-classes-available-for-sale-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1370,7 +1370,7 @@ func (ic *InterfaceClient) dispatchListTicketClassesByEventWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-ticket-classes-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-ticket-classes-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1394,7 +1394,7 @@ func (ic *InterfaceClient) dispatchListTicketGroupsByOrganizationWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-ticket-groups-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-ticket-groups-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1418,7 +1418,7 @@ func (ic *InterfaceClient) dispatchListVenuesByOrganizationWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-venues-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-venues-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1442,7 +1442,7 @@ func (ic *InterfaceClient) dispatchListWebhookByOrganizationIDWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-webhook-by-organization-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-webhook-by-organization-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1459,7 +1459,7 @@ func (ic *InterfaceClient) dispatchListYourOrganizationsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.list-your-organizations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.list-your-organizations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1483,7 +1483,7 @@ func (ic *InterfaceClient) dispatchPublishAnEventWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.publish-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.publish-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1514,7 +1514,7 @@ func (ic *InterfaceClient) dispatchRefundOrderWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.refund-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.refund-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1539,7 +1539,7 @@ func (ic *InterfaceClient) dispatchRemainingBalanceWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.remaining-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.remaining-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1556,7 +1556,7 @@ func (ic *InterfaceClient) dispatchRetrieveAAttendeeReportWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-attendee-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-attendee-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1580,7 +1580,7 @@ func (ic *InterfaceClient) dispatchRetrieveACapacityTierWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-capacity-tier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-capacity-tier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1604,7 +1604,7 @@ func (ic *InterfaceClient) dispatchRetrieveADiscountWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1628,7 +1628,7 @@ func (ic *InterfaceClient) dispatchRetrieveAFormatWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-format: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-format: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1645,7 +1645,7 @@ func (ic *InterfaceClient) dispatchRetrieveAMediaUploadWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-media-upload: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-media-upload: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1662,7 +1662,7 @@ func (ic *InterfaceClient) dispatchRetrieveASalesReportWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-sales-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-sales-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1687,7 +1687,7 @@ func (ic *InterfaceClient) dispatchRetrieveATicketClassWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-ticket-class: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-ticket-class: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1711,7 +1711,7 @@ func (ic *InterfaceClient) dispatchRetrieveATicketGroupWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-ticket-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-ticket-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1735,7 +1735,7 @@ func (ic *InterfaceClient) dispatchRetrieveAVenueWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-a-venue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-a-venue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1760,7 +1760,7 @@ func (ic *InterfaceClient) dispatchRetrieveAnAttendeeWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-an-attendee: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-an-attendee: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1784,7 +1784,7 @@ func (ic *InterfaceClient) dispatchRetrieveAnEventWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1808,7 +1808,7 @@ func (ic *InterfaceClient) dispatchRetrieveAnEventSeriesWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-an-event-series: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-an-event-series: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1833,7 +1833,7 @@ func (ic *InterfaceClient) dispatchRetrieveAnInventoryTierWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-an-inventory-tier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-an-inventory-tier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1857,7 +1857,7 @@ func (ic *InterfaceClient) dispatchRetrieveDisplaySettingsWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-display-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-display-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1881,7 +1881,7 @@ func (ic *InterfaceClient) dispatchRetrieveFullHTMLDescriptionWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-full-h-t-m-l-description: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-full-h-t-m-l-description: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1905,7 +1905,7 @@ func (ic *InterfaceClient) dispatchRetrieveInformationAboutAUserAccountWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-information-about-a-user-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-information-about-a-user-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1922,7 +1922,7 @@ func (ic *InterfaceClient) dispatchRetrieveInformationAboutYourUserAccountWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-information-about-your-user-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-information-about-your-user-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1946,7 +1946,7 @@ func (ic *InterfaceClient) dispatchRetrieveLatestPublishedVersionOfStructuredCon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-latest-published-version-of-structured-content-by-event-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-latest-published-version-of-structured-content-by-event-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1970,7 +1970,7 @@ func (ic *InterfaceClient) dispatchRetrieveLatestWorkingVersionOfStructuredConte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-latest-working-version-of-structured-content-by-event-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-latest-working-version-of-structured-content-by-event-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2001,7 +2001,7 @@ func (ic *InterfaceClient) dispatchRetrieveMediaWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-media: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-media: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2025,7 +2025,7 @@ func (ic *InterfaceClient) dispatchRetrieveOrderByIDWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-order-by-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-order-by-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2050,7 +2050,7 @@ func (ic *InterfaceClient) dispatchRetrieveTeamWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-team: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-team: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2081,7 +2081,7 @@ func (ic *InterfaceClient) dispatchRetrieveTextOverridesWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-text-overrides: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-text-overrides: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2105,7 +2105,7 @@ func (ic *InterfaceClient) dispatchRetrieveTicketBuyerSettingsByEventWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.retrieve-ticket-buyer-settings-by-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.retrieve-ticket-buyer-settings-by-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2136,7 +2136,7 @@ func (ic *InterfaceClient) dispatchSearchDiscountsByOrganizationWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.search-discounts-by-organization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.search-discounts-by-organization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2153,7 +2153,7 @@ func (ic *InterfaceClient) dispatchSearchEventsDeprecatedWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.search-events-deprecated: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.search-events-deprecated: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2178,7 +2178,7 @@ func (ic *InterfaceClient) dispatchSearchTeamsByNameTeamWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.search-teams-by-name-team: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.search-teams-by-name-team: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2210,7 +2210,7 @@ func (ic *InterfaceClient) dispatchSetStructuredContentByEventIdAndVersionWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.set-structured-content-by-event-id-and-version: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.set-structured-content-by-event-id-and-version: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2234,7 +2234,7 @@ func (ic *InterfaceClient) dispatchSubcategoryByIDWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.subcategory-by-i-d: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.subcategory-by-i-d: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2258,7 +2258,7 @@ func (ic *InterfaceClient) dispatchUnpublishAnEventWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.unpublish-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.unpublish-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2289,7 +2289,7 @@ func (ic *InterfaceClient) dispatchUpdateACapacityTierWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-a-capacity-tier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-a-capacity-tier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2320,7 +2320,7 @@ func (ic *InterfaceClient) dispatchUpdateADiscountWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-a-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-a-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2352,7 +2352,7 @@ func (ic *InterfaceClient) dispatchUpdateATicketClassWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-a-ticket-class: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-a-ticket-class: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2383,7 +2383,7 @@ func (ic *InterfaceClient) dispatchUpdateATicketGroupWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-a-ticket-group: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-a-ticket-group: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2414,7 +2414,7 @@ func (ic *InterfaceClient) dispatchUpdateAVenueWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-a-venue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-a-venue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2445,7 +2445,7 @@ func (ic *InterfaceClient) dispatchUpdateAnEventWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2477,7 +2477,7 @@ func (ic *InterfaceClient) dispatchUpdateAnInventoryTierWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-an-inventory-tier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-an-inventory-tier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2509,7 +2509,7 @@ func (ic *InterfaceClient) dispatchUpdateDefaultQuestionByIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-default-question-by-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-default-question-by-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2540,7 +2540,7 @@ func (ic *InterfaceClient) dispatchUpdateDisplaySettingsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-display-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-display-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2571,7 +2571,7 @@ func (ic *InterfaceClient) dispatchUpdateMultipleInventoryTiersWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-multiple-inventory-tiers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-multiple-inventory-tiers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2602,7 +2602,7 @@ func (ic *InterfaceClient) dispatchUpdateTicketBuyerSettingsForAnEventWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.update-ticket-buyer-settings-for-an-event: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.update-ticket-buyer-settings-for-an-event: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2626,7 +2626,7 @@ func (ic *InterfaceClient) dispatchUploadAMediaFileWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.upload-a-media-file: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.upload-a-media-file: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2658,7 +2658,7 @@ func (ic *InterfaceClient) dispatchVerifyPasswordForATeamWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("eventbrite.verify-password-for-a-team: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("eventbrite.verify-password-for-a-team: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

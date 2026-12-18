@@ -62,7 +62,7 @@ func (ic *InterfaceClient) dispatchArchiveAutomationsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.archive-automations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.archive-automations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -100,7 +100,7 @@ func (ic *InterfaceClient) dispatchCreateAudienceContactWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.create-audience-contact: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.create-audience-contact: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -124,7 +124,7 @@ func (ic *InterfaceClient) dispatchCreateVerifiedDomainWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.create-verified-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.create-verified-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -149,7 +149,7 @@ func (ic *InterfaceClient) dispatchDeleteAutomationsIdEmailsIdWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-automations-id-emails-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-automations-id-emails-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -173,7 +173,7 @@ func (ic *InterfaceClient) dispatchDeleteBatchWebhookIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-batch-webhook-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-batch-webhook-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -197,7 +197,7 @@ func (ic *InterfaceClient) dispatchDeleteBatchesIdWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-batches-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-batches-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -221,7 +221,7 @@ func (ic *InterfaceClient) dispatchDeleteCampaignFoldersIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-campaign-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-campaign-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -245,7 +245,7 @@ func (ic *InterfaceClient) dispatchDeleteCampaignsIdWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -270,7 +270,7 @@ func (ic *InterfaceClient) dispatchDeleteCampaignsIdFeedbackIdWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-campaigns-id-feedback-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-campaigns-id-feedback-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -294,7 +294,7 @@ func (ic *InterfaceClient) dispatchDeleteConnectedSitesIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-connected-sites-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-connected-sites-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -318,7 +318,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -343,7 +343,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdCartsIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-carts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-carts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -369,7 +369,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdCartsLinesIdWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-carts-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-carts-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -394,7 +394,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdCustomersIdWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-customers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-customers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -419,7 +419,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdOrdersIdWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-orders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-orders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -445,7 +445,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdOrdersIdLinesIdWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-orders-id-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-orders-id-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -470,7 +470,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdProductsIdWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -496,7 +496,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdProductsIdImagesIdWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id-images-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id-images-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -522,7 +522,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdProductsIdVariantsIdWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id-variants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-products-id-variants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -548,7 +548,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdPromocodesIdWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-promocodes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-promocodes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -573,7 +573,7 @@ func (ic *InterfaceClient) dispatchDeleteEcommerceStoresIdPromorulesIdWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-promorules-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-ecommerce-stores-id-promorules-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -597,7 +597,7 @@ func (ic *InterfaceClient) dispatchDeleteFileManagerFilesIdWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-file-manager-files-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-file-manager-files-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -621,7 +621,7 @@ func (ic *InterfaceClient) dispatchDeleteFileManagerFoldersIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-file-manager-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-file-manager-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -645,7 +645,7 @@ func (ic *InterfaceClient) dispatchDeleteLandingPageIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-landing-page-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-landing-page-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -669,7 +669,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -694,7 +694,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdInterestCategoriesIdWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-interest-categories-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-interest-categories-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -720,7 +720,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdInterestCategoriesIdInterestsIdW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-interest-categories-id-interests-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-interest-categories-id-interests-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -745,7 +745,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdMembersIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -771,7 +771,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdMembersIdNotesIdWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-members-id-notes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-members-id-notes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -796,7 +796,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdMergeFieldsIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-merge-fields-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-merge-fields-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -821,7 +821,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdSegmentsIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-segments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-segments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -847,7 +847,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdSegmentsIdMembersIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-segments-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-segments-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -872,7 +872,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdSurveysIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-surveys-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-surveys-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -897,7 +897,7 @@ func (ic *InterfaceClient) dispatchDeleteListsIdWebhooksIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-lists-id-webhooks-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-lists-id-webhooks-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -921,7 +921,7 @@ func (ic *InterfaceClient) dispatchDeleteSmsCampaignsIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-sms-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-sms-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -945,7 +945,7 @@ func (ic *InterfaceClient) dispatchDeleteTemplateFoldersIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-template-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-template-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -969,7 +969,7 @@ func (ic *InterfaceClient) dispatchDeleteTemplatesIdWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-templates-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-templates-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -993,7 +993,7 @@ func (ic *InterfaceClient) dispatchDeleteVerifiedDomainWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.delete-verified-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.delete-verified-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1024,7 +1024,7 @@ func (ic *InterfaceClient) dispatchGetAccountExportIdWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-account-export-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-account-export-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1048,7 +1048,7 @@ func (ic *InterfaceClient) dispatchGetAccountExportsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-account-exports: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-account-exports: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1072,7 +1072,7 @@ func (ic *InterfaceClient) dispatchGetActivityFeedChimpChatterWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-activity-feed-chimp-chatter: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-activity-feed-chimp-chatter: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1096,7 +1096,7 @@ func (ic *InterfaceClient) dispatchGetAllFacebookAdsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-all-facebook-ads: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-all-facebook-ads: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1120,7 +1120,7 @@ func (ic *InterfaceClient) dispatchGetAllLandingPagesWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-all-landing-pages: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-all-landing-pages: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1152,7 +1152,7 @@ func (ic *InterfaceClient) dispatchGetAudienceContactWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-audience-contact: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-audience-contact: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1183,7 +1183,7 @@ func (ic *InterfaceClient) dispatchGetAudienceContactListWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-audience-contact-list: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-audience-contact-list: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1207,7 +1207,7 @@ func (ic *InterfaceClient) dispatchGetAudienceContactsWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-audience-contacts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-audience-contacts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1238,7 +1238,7 @@ func (ic *InterfaceClient) dispatchGetAudienceIdWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-audience-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-audience-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1262,7 +1262,7 @@ func (ic *InterfaceClient) dispatchGetAuthorizedAppsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-authorized-apps: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-authorized-apps: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1293,7 +1293,7 @@ func (ic *InterfaceClient) dispatchGetAuthorizedAppsIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-authorized-apps-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-authorized-apps-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1317,7 +1317,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1348,7 +1348,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1372,7 +1372,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdEmailsWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-emails: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-emails: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1397,7 +1397,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdEmailsIdWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1422,7 +1422,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdEmailsIdQueueWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id-queue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id-queue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1448,7 +1448,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdEmailsIdQueueIdWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id-queue-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-emails-id-queue-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1472,7 +1472,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdRemovedSubscribersWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-removed-subscribers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-removed-subscribers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1497,7 +1497,7 @@ func (ic *InterfaceClient) dispatchGetAutomationsIdRemovedSubscribersIdWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-automations-id-removed-subscribers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-automations-id-removed-subscribers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1528,7 +1528,7 @@ func (ic *InterfaceClient) dispatchGetBatchWebhookWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-batch-webhook: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-batch-webhook: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1552,7 +1552,7 @@ func (ic *InterfaceClient) dispatchGetBatchWebhooksWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-batch-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-batch-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1576,7 +1576,7 @@ func (ic *InterfaceClient) dispatchGetBatchesWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-batches: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-batches: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1607,7 +1607,7 @@ func (ic *InterfaceClient) dispatchGetBatchesIdWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-batches-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-batches-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1631,7 +1631,7 @@ func (ic *InterfaceClient) dispatchGetCampaignFoldersWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaign-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaign-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1662,7 +1662,7 @@ func (ic *InterfaceClient) dispatchGetCampaignFoldersIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaign-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaign-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1686,7 +1686,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1717,7 +1717,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsIdWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1748,7 +1748,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsIdContentWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns-id-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns-id-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1779,7 +1779,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsIdFeedbackWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns-id-feedback: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns-id-feedback: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1811,7 +1811,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsIdFeedbackIdWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns-id-feedback-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns-id-feedback-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1842,7 +1842,7 @@ func (ic *InterfaceClient) dispatchGetCampaignsIdSendChecklistWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-campaigns-id-send-checklist: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-campaigns-id-send-checklist: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1866,7 +1866,7 @@ func (ic *InterfaceClient) dispatchGetConnectedSitesWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-connected-sites: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-connected-sites: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1897,7 +1897,7 @@ func (ic *InterfaceClient) dispatchGetConnectedSitesIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-connected-sites-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-connected-sites-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1921,7 +1921,7 @@ func (ic *InterfaceClient) dispatchGetConversationsWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-conversations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-conversations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1952,7 +1952,7 @@ func (ic *InterfaceClient) dispatchGetConversationsIdWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-conversations-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-conversations-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1983,7 +1983,7 @@ func (ic *InterfaceClient) dispatchGetConversationsIdMessagesWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-conversations-id-messages: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-conversations-id-messages: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2015,7 +2015,7 @@ func (ic *InterfaceClient) dispatchGetConversationsIdMessagesIdWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-conversations-id-messages-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-conversations-id-messages-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2039,7 +2039,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceOrdersWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-orders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-orders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2063,7 +2063,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2094,7 +2094,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2125,7 +2125,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCartsWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2157,7 +2157,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCartsIdWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2189,7 +2189,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCartsIdLinesWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2222,7 +2222,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCartsIdLinesIdWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-carts-id-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2253,7 +2253,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCustomersWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-customers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-customers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2285,7 +2285,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdCustomersIdWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-customers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-customers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2316,7 +2316,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdOrdersWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2348,7 +2348,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdOrdersIdWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2380,7 +2380,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdOrdersIdLinesWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2413,7 +2413,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdOrdersIdLinesIdWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-orders-id-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2444,7 +2444,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2476,7 +2476,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2508,7 +2508,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsIdImagesWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-images: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-images: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2541,7 +2541,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsIdImagesIdWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-images-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-images-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2573,7 +2573,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsIdVariantsWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-variants: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-variants: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2606,7 +2606,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdProductsIdVariantsIdWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-variants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-products-id-variants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2638,7 +2638,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdPromocodesWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promocodes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promocodes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2671,7 +2671,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdPromocodesIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promocodes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promocodes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2702,7 +2702,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdPromorulesWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promorules: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promorules: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2734,7 +2734,7 @@ func (ic *InterfaceClient) dispatchGetEcommerceStoresIdPromorulesIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promorules-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ecommerce-stores-id-promorules-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2765,7 +2765,7 @@ func (ic *InterfaceClient) dispatchGetFacebookAdsIdWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-facebook-ads-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-facebook-ads-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2789,7 +2789,7 @@ func (ic *InterfaceClient) dispatchGetFileManagerFilesWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-file-manager-files: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-file-manager-files: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2820,7 +2820,7 @@ func (ic *InterfaceClient) dispatchGetFileManagerFilesIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-file-manager-files-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-file-manager-files-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2844,7 +2844,7 @@ func (ic *InterfaceClient) dispatchGetFileManagerFoldersWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-file-manager-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-file-manager-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2875,7 +2875,7 @@ func (ic *InterfaceClient) dispatchGetFileManagerFoldersFilesWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-file-manager-folders-files: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-file-manager-folders-files: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2906,7 +2906,7 @@ func (ic *InterfaceClient) dispatchGetFileManagerFoldersIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-file-manager-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-file-manager-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2937,7 +2937,7 @@ func (ic *InterfaceClient) dispatchGetLandingPageIdWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-landing-page-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-landing-page-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2968,7 +2968,7 @@ func (ic *InterfaceClient) dispatchGetLandingPageIdContentWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-landing-page-id-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-landing-page-id-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3000,7 +3000,7 @@ func (ic *InterfaceClient) dispatchGetListMemberTagsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-list-member-tags: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-list-member-tags: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3024,7 +3024,7 @@ func (ic *InterfaceClient) dispatchGetListsWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3055,7 +3055,7 @@ func (ic *InterfaceClient) dispatchGetListsIdWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3086,7 +3086,7 @@ func (ic *InterfaceClient) dispatchGetListsIdAbuseReportsWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-abuse-reports: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-abuse-reports: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3118,7 +3118,7 @@ func (ic *InterfaceClient) dispatchGetListsIdAbuseReportsIdWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-abuse-reports-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-abuse-reports-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3149,7 +3149,7 @@ func (ic *InterfaceClient) dispatchGetListsIdActivityWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3180,7 +3180,7 @@ func (ic *InterfaceClient) dispatchGetListsIdClientsWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-clients: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-clients: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3211,7 +3211,7 @@ func (ic *InterfaceClient) dispatchGetListsIdGrowthHistoryWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-growth-history: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-growth-history: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3243,7 +3243,7 @@ func (ic *InterfaceClient) dispatchGetListsIdGrowthHistoryIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-growth-history-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-growth-history-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3274,7 +3274,7 @@ func (ic *InterfaceClient) dispatchGetListsIdInterestCategoriesWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3306,7 +3306,7 @@ func (ic *InterfaceClient) dispatchGetListsIdInterestCategoriesIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3338,7 +3338,7 @@ func (ic *InterfaceClient) dispatchGetListsIdInterestCategoriesIdInterestsWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id-interests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id-interests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3371,7 +3371,7 @@ func (ic *InterfaceClient) dispatchGetListsIdInterestCategoriesIdInterestsIdWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id-interests-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-interest-categories-id-interests-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3402,7 +3402,7 @@ func (ic *InterfaceClient) dispatchGetListsIdLocationsWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3433,7 +3433,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3465,7 +3465,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3497,7 +3497,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdActivityWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3529,7 +3529,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdActivityFeedWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-activity-feed: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-activity-feed: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3561,7 +3561,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdEventsWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-events: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-events: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3593,7 +3593,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdGoalsWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-goals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-goals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3625,7 +3625,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdNotesWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-notes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-notes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3658,7 +3658,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMembersIdNotesIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-notes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-members-id-notes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3689,7 +3689,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMergeFieldsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-merge-fields: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-merge-fields: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3721,7 +3721,7 @@ func (ic *InterfaceClient) dispatchGetListsIdMergeFieldsIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-merge-fields-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-merge-fields-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3753,7 +3753,7 @@ func (ic *InterfaceClient) dispatchGetListsIdSegmentsIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-segments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-segments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3785,7 +3785,7 @@ func (ic *InterfaceClient) dispatchGetListsIdSegmentsIdMembersWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-segments-id-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-segments-id-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3809,7 +3809,7 @@ func (ic *InterfaceClient) dispatchGetListsIdSignupFormsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-signup-forms: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-signup-forms: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3833,7 +3833,7 @@ func (ic *InterfaceClient) dispatchGetListsIdSurveysWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-surveys: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-surveys: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3858,7 +3858,7 @@ func (ic *InterfaceClient) dispatchGetListsIdSurveysIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-surveys-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-surveys-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3882,7 +3882,7 @@ func (ic *InterfaceClient) dispatchGetListsIdWebhooksWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3907,7 +3907,7 @@ func (ic *InterfaceClient) dispatchGetListsIdWebhooksIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-lists-id-webhooks-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-lists-id-webhooks-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3924,7 +3924,7 @@ func (ic *InterfaceClient) dispatchGetPingWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-ping: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-ping: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3948,7 +3948,7 @@ func (ic *InterfaceClient) dispatchGetReportingFacebookAdsWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3979,7 +3979,7 @@ func (ic *InterfaceClient) dispatchGetReportingFacebookAdsIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4010,7 +4010,7 @@ func (ic *InterfaceClient) dispatchGetReportingFacebookAdsIdEcommerceProductActi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads-id-ecommerce-product-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-facebook-ads-id-ecommerce-product-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4034,7 +4034,7 @@ func (ic *InterfaceClient) dispatchGetReportingLandingPagesWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-landing-pages: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-landing-pages: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4065,7 +4065,7 @@ func (ic *InterfaceClient) dispatchGetReportingLandingPagesIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-landing-pages-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-landing-pages-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4089,7 +4089,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4120,7 +4120,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4151,7 +4151,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdQuestionsWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4183,7 +4183,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdQuestionsIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4215,7 +4215,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdQuestionsIdAnswersWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions-id-answers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-questions-id-answers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4246,7 +4246,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdResponsesWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-responses: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-responses: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4271,7 +4271,7 @@ func (ic *InterfaceClient) dispatchGetReportingSurveysIdResponsesIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-responses-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reporting-surveys-id-responses-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4295,7 +4295,7 @@ func (ic *InterfaceClient) dispatchGetReportsWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4326,7 +4326,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4357,7 +4357,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdAbuseReportsIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-abuse-reports-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-abuse-reports-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4389,7 +4389,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdAbuseReportsIdIdWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-abuse-reports-id-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-abuse-reports-id-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4420,7 +4420,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdAdviceWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-advice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-advice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4451,7 +4451,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdClickDetailsWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4483,7 +4483,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdClickDetailsIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4515,7 +4515,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdClickDetailsIdMembersWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4548,7 +4548,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdClickDetailsIdMembersIdWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-click-details-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4579,7 +4579,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdDomainPerformanceWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-domain-performance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-domain-performance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4610,7 +4610,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdEcommerceProductActivityWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-ecommerce-product-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-ecommerce-product-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4641,7 +4641,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdEepurlWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-eepurl: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-eepurl: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4672,7 +4672,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdEmailActivityWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-email-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-email-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4704,7 +4704,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdEmailActivityIdWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-email-activity-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-email-activity-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4735,7 +4735,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdLocationsWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4766,7 +4766,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdOpenDetailsWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-open-details: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-open-details: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4798,7 +4798,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdOpenDetailsIdMembersIdWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-open-details-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-open-details-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4829,7 +4829,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdSentToWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-sent-to: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-sent-to: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4861,7 +4861,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdSentToIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-sent-to-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-sent-to-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4892,7 +4892,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdSubReportsIdWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-sub-reports-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-sub-reports-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4923,7 +4923,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdUnsubscribedWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-unsubscribed: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-unsubscribed: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4955,7 +4955,7 @@ func (ic *InterfaceClient) dispatchGetReportsIdUnsubscribedIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-reports-id-unsubscribed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-reports-id-unsubscribed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4979,7 +4979,7 @@ func (ic *InterfaceClient) dispatchGetRootWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-root: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-root: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5003,7 +5003,7 @@ func (ic *InterfaceClient) dispatchGetSearchCampaignsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-search-campaigns: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-search-campaigns: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5027,7 +5027,7 @@ func (ic *InterfaceClient) dispatchGetSearchMembersWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-search-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-search-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5051,7 +5051,7 @@ func (ic *InterfaceClient) dispatchGetSmsCampaignsWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-sms-campaigns: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-sms-campaigns: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5082,7 +5082,7 @@ func (ic *InterfaceClient) dispatchGetSmsCampaignsIdWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-sms-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-sms-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5113,7 +5113,7 @@ func (ic *InterfaceClient) dispatchGetSmsCampaignsIdContentWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-sms-campaigns-id-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-sms-campaigns-id-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5137,7 +5137,7 @@ func (ic *InterfaceClient) dispatchGetTemplateFoldersWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-template-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-template-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5168,7 +5168,7 @@ func (ic *InterfaceClient) dispatchGetTemplateFoldersIdWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-template-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-template-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5192,7 +5192,7 @@ func (ic *InterfaceClient) dispatchGetTemplatesWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5223,7 +5223,7 @@ func (ic *InterfaceClient) dispatchGetTemplatesIdWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-templates-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-templates-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5254,7 +5254,7 @@ func (ic *InterfaceClient) dispatchGetTemplatesIdDefaultContentWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-templates-id-default-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-templates-id-default-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5278,7 +5278,7 @@ func (ic *InterfaceClient) dispatchGetVerifiedDomainWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-verified-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-verified-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5295,7 +5295,7 @@ func (ic *InterfaceClient) dispatchGetVerifiedDomainsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.get-verified-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.get-verified-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5334,7 +5334,7 @@ func (ic *InterfaceClient) dispatchPatchAudienceContactWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-audience-contact: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-audience-contact: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5366,7 +5366,7 @@ func (ic *InterfaceClient) dispatchPatchAutomationEmailWorkflowIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-automation-email-workflow-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-automation-email-workflow-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5397,7 +5397,7 @@ func (ic *InterfaceClient) dispatchPatchBatchWebhooksWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-batch-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-batch-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5428,7 +5428,7 @@ func (ic *InterfaceClient) dispatchPatchCampaignFoldersIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-campaign-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-campaign-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5459,7 +5459,7 @@ func (ic *InterfaceClient) dispatchPatchCampaignsIdWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5491,7 +5491,7 @@ func (ic *InterfaceClient) dispatchPatchCampaignsIdFeedbackIdWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-campaigns-id-feedback-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-campaigns-id-feedback-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5522,7 +5522,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5554,7 +5554,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdCartsIdWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-carts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-carts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5587,7 +5587,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdCartsIdLinesIdWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-carts-id-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-carts-id-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5619,7 +5619,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdCustomersIdWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-customers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-customers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5651,7 +5651,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdOrdersIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-orders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-orders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5684,7 +5684,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdOrdersIdLinesIdWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-orders-id-lines-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-orders-id-lines-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5716,7 +5716,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdProductsIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5749,7 +5749,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdProductsIdImagesIdWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id-images-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id-images-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5782,7 +5782,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdProductsIdVariantsIdWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id-variants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-products-id-variants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5815,7 +5815,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdPromocodesIdWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-promocodes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-promocodes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5847,7 +5847,7 @@ func (ic *InterfaceClient) dispatchPatchEcommerceStoresIdPromorulesIdWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-promorules-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-ecommerce-stores-id-promorules-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5878,7 +5878,7 @@ func (ic *InterfaceClient) dispatchPatchFileManagerFilesIdWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-file-manager-files-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-file-manager-files-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5909,7 +5909,7 @@ func (ic *InterfaceClient) dispatchPatchFileManagerFoldersIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-file-manager-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-file-manager-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5940,7 +5940,7 @@ func (ic *InterfaceClient) dispatchPatchLandingPageIdWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-landing-page-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-landing-page-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5971,7 +5971,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6003,7 +6003,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdInterestCategoriesIdWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-interest-categories-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-interest-categories-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6036,7 +6036,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdInterestCategoriesIdInterestsIdWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-interest-categories-id-interests-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-interest-categories-id-interests-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6075,7 +6075,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdMembersIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6108,7 +6108,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdMembersIdNotesIdWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-members-id-notes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-members-id-notes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6140,7 +6140,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdMergeFieldsIdWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-merge-fields-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-merge-fields-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6172,7 +6172,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdSegmentsIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-segments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-segments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6204,7 +6204,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdSurveysIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-surveys-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-surveys-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6236,7 +6236,7 @@ func (ic *InterfaceClient) dispatchPatchListsIdWebhooksIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-lists-id-webhooks-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-lists-id-webhooks-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6267,7 +6267,7 @@ func (ic *InterfaceClient) dispatchPatchSmsCampaignsIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-sms-campaigns-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-sms-campaigns-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6298,7 +6298,7 @@ func (ic *InterfaceClient) dispatchPatchTemplateFoldersIdWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-template-folders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-template-folders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6329,7 +6329,7 @@ func (ic *InterfaceClient) dispatchPatchTemplatesIdWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.patch-templates-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.patch-templates-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6353,7 +6353,7 @@ func (ic *InterfaceClient) dispatchPostAccountExportWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-account-export: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-account-export: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6384,7 +6384,7 @@ func (ic *InterfaceClient) dispatchPostAllLandingPagesWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-all-landing-pages: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-all-landing-pages: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6409,7 +6409,7 @@ func (ic *InterfaceClient) dispatchPostAudiencesContactsActionsArchiveWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-audiences-contacts-actions-archive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-audiences-contacts-actions-archive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6434,7 +6434,7 @@ func (ic *InterfaceClient) dispatchPostAudiencesContactsActionsForgetWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-audiences-contacts-actions-forget: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-audiences-contacts-actions-forget: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6458,7 +6458,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6482,7 +6482,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdActionsPauseAllEmailsWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-actions-pause-all-emails: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-actions-pause-all-emails: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6506,7 +6506,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdActionsStartAllEmailsWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-actions-start-all-emails: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-actions-start-all-emails: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6531,7 +6531,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdEmailsIdActionsPauseWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-actions-pause: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-actions-pause: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6556,7 +6556,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdEmailsIdActionsStartWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-actions-start: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-actions-start: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6588,7 +6588,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdEmailsIdQueueWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-queue: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-emails-id-queue: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6619,7 +6619,7 @@ func (ic *InterfaceClient) dispatchPostAutomationsIdRemovedSubscribersWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-automations-id-removed-subscribers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-automations-id-removed-subscribers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6643,7 +6643,7 @@ func (ic *InterfaceClient) dispatchPostBatchWebhooksWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-batch-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-batch-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6667,7 +6667,7 @@ func (ic *InterfaceClient) dispatchPostBatchesWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-batches: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-batches: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6691,7 +6691,7 @@ func (ic *InterfaceClient) dispatchPostCampaignFoldersWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaign-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaign-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6715,7 +6715,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6739,7 +6739,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsCancelSendWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-cancel-send: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-cancel-send: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6770,7 +6770,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsCreateResendWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-create-resend: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-create-resend: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6794,7 +6794,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsPauseWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-pause: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-pause: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6818,7 +6818,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsReplicateWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-replicate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-replicate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6842,7 +6842,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsResumeWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-resume: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-resume: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6873,7 +6873,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsScheduleWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-schedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-schedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6897,7 +6897,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsSendWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-send: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-send: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6928,7 +6928,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsTestWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-test: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-test: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6952,7 +6952,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdActionsUnscheduleWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-unschedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-actions-unschedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6983,7 +6983,7 @@ func (ic *InterfaceClient) dispatchPostCampaignsIdFeedbackWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-campaigns-id-feedback: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-campaigns-id-feedback: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7007,7 +7007,7 @@ func (ic *InterfaceClient) dispatchPostConnectedSitesWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-connected-sites: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-connected-sites: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7031,7 +7031,7 @@ func (ic *InterfaceClient) dispatchPostConnectedSitesIdActionsDisablePixelWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-disable-pixel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-disable-pixel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7055,7 +7055,7 @@ func (ic *InterfaceClient) dispatchPostConnectedSitesIdActionsEnablePixelWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-enable-pixel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-enable-pixel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7079,7 +7079,7 @@ func (ic *InterfaceClient) dispatchPostConnectedSitesIdActionsVerifyScriptInstal
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-verify-script-installation: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-connected-sites-id-actions-verify-script-installation: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7111,7 +7111,7 @@ func (ic *InterfaceClient) dispatchPostCustomerJourneysJourneysIdStepsIdActionsT
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-customer-journeys-journeys-id-steps-id-actions-trigger: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-customer-journeys-journeys-id-steps-id-actions-trigger: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7135,7 +7135,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7166,7 +7166,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdCartsWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-carts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-carts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7198,7 +7198,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdCartsIdLinesWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-carts-id-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-carts-id-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7229,7 +7229,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdCustomersWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-customers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-customers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7260,7 +7260,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdOrdersWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-orders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-orders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7292,7 +7292,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdOrdersIdLinesWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-orders-id-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-orders-id-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7323,7 +7323,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdProductsWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7355,7 +7355,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdProductsIdImagesWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products-id-images: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products-id-images: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7387,7 +7387,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdProductsIdVariantsWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products-id-variants: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-products-id-variants: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7419,7 +7419,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdPromocodesWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-promocodes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-promocodes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7450,7 +7450,7 @@ func (ic *InterfaceClient) dispatchPostEcommerceStoresIdPromorulesWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-promorules: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-ecommerce-stores-id-promorules: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7479,7 +7479,7 @@ func (ic *InterfaceClient) dispatchPostFileManagerFilesWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-file-manager-files: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-file-manager-files: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7503,7 +7503,7 @@ func (ic *InterfaceClient) dispatchPostFileManagerFoldersWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-file-manager-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-file-manager-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7527,7 +7527,7 @@ func (ic *InterfaceClient) dispatchPostLandingPageIdActionsPublishWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-landing-page-id-actions-publish: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-landing-page-id-actions-publish: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7551,7 +7551,7 @@ func (ic *InterfaceClient) dispatchPostLandingPageIdActionsUnpublishWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-landing-page-id-actions-unpublish: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-landing-page-id-actions-unpublish: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7583,7 +7583,7 @@ func (ic *InterfaceClient) dispatchPostListMemberEventsWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-list-member-events: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-list-member-events: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7615,7 +7615,7 @@ func (ic *InterfaceClient) dispatchPostListMemberTagsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-list-member-tags: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-list-member-tags: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7639,7 +7639,7 @@ func (ic *InterfaceClient) dispatchPostListsWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7677,7 +7677,7 @@ func (ic *InterfaceClient) dispatchPostListsIdWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7708,7 +7708,7 @@ func (ic *InterfaceClient) dispatchPostListsIdInterestCategoriesWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-interest-categories: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-interest-categories: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7740,7 +7740,7 @@ func (ic *InterfaceClient) dispatchPostListsIdInterestCategoriesIdInterestsWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-interest-categories-id-interests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-interest-categories-id-interests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7778,7 +7778,7 @@ func (ic *InterfaceClient) dispatchPostListsIdMembersWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7803,7 +7803,7 @@ func (ic *InterfaceClient) dispatchPostListsIdMembersHashActionsDeletePermanentW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-members-hash-actions-delete-permanent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-members-hash-actions-delete-permanent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7835,7 +7835,7 @@ func (ic *InterfaceClient) dispatchPostListsIdMembersIdNotesWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-members-id-notes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-members-id-notes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7866,7 +7866,7 @@ func (ic *InterfaceClient) dispatchPostListsIdMergeFieldsWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-merge-fields: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-merge-fields: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7897,7 +7897,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSegmentsWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-segments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-segments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7929,7 +7929,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSegmentsIdWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-segments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-segments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7961,7 +7961,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSegmentsIdMembersWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-segments-id-members: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-segments-id-members: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7992,7 +7992,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSignupFormsWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-signup-forms: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-signup-forms: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8023,7 +8023,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSurveysWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8048,7 +8048,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSurveysIdActionsCreateEmailWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-create-email: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-create-email: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8073,7 +8073,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSurveysIdActionsPublishWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-publish: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-publish: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8105,7 +8105,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSurveysIdActionsReplicateWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-replicate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-replicate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8130,7 +8130,7 @@ func (ic *InterfaceClient) dispatchPostListsIdSurveysIdActionsUnpublishWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-unpublish: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-surveys-id-actions-unpublish: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8161,7 +8161,7 @@ func (ic *InterfaceClient) dispatchPostListsIdWebhooksWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-lists-id-webhooks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-lists-id-webhooks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8185,7 +8185,7 @@ func (ic *InterfaceClient) dispatchPostSmsCampaignsWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-sms-campaigns: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-sms-campaigns: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8209,7 +8209,7 @@ func (ic *InterfaceClient) dispatchPostSmsCampaignsIdActionsCancelSendWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-cancel-send: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-cancel-send: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8240,7 +8240,7 @@ func (ic *InterfaceClient) dispatchPostSmsCampaignsIdActionsScheduleWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-schedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-schedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8264,7 +8264,7 @@ func (ic *InterfaceClient) dispatchPostSmsCampaignsIdActionsSendWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-send: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-sms-campaigns-id-actions-send: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8288,7 +8288,7 @@ func (ic *InterfaceClient) dispatchPostTemplateFoldersWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-template-folders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-template-folders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8312,7 +8312,7 @@ func (ic *InterfaceClient) dispatchPostTemplatesWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.post-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.post-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8343,7 +8343,7 @@ func (ic *InterfaceClient) dispatchPreviewASegmentWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.preview-a-segment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.preview-a-segment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8374,7 +8374,7 @@ func (ic *InterfaceClient) dispatchPutCampaignsIdContentWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-campaigns-id-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-campaigns-id-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8406,7 +8406,7 @@ func (ic *InterfaceClient) dispatchPutEcommerceStoresIdCustomersIdWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-customers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-customers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8438,7 +8438,7 @@ func (ic *InterfaceClient) dispatchPutEcommerceStoresIdOrdersIdWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-orders-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-orders-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8470,7 +8470,7 @@ func (ic *InterfaceClient) dispatchPutEcommerceStoresIdProductsIdWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8503,7 +8503,7 @@ func (ic *InterfaceClient) dispatchPutEcommerceStoresIdProductsIdVariantsIdWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-products-id-variants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-ecommerce-stores-id-products-id-variants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8542,7 +8542,7 @@ func (ic *InterfaceClient) dispatchPutListsIdMembersIdWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-lists-id-members-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-lists-id-members-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8573,7 +8573,7 @@ func (ic *InterfaceClient) dispatchPutSmsCampaignsIdContentWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.put-sms-campaigns-id-content: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.put-sms-campaigns-id-content: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8604,7 +8604,7 @@ func (ic *InterfaceClient) dispatchSearchTagsByNameWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.search-tags-by-name: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.search-tags-by-name: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8635,7 +8635,7 @@ func (ic *InterfaceClient) dispatchVerifyDomainWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("mailchimp.verify-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("mailchimp.verify-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
