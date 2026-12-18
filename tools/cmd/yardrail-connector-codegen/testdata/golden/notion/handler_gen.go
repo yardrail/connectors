@@ -223,7 +223,7 @@ func authEditorIntegration(creds connector.Credentials) (func(context.Context, *
 
 	return func(_ context.Context, req *http.Request) error {
 		req.Header.Set("Authorization", "Bearer "+bc.Token)
-		req.Header.Set("Notion-Version", "2022-06-28")
+		req.Header.Set("Notion-Version", "2026-03-11")
 
 		return nil
 	}, nil
