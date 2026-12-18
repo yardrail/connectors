@@ -88,7 +88,7 @@ func (ic *InterfaceClient) dispatchCreateAssetUploadJobWithBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-asset-upload-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-asset-upload-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -112,7 +112,7 @@ func (ic *InterfaceClient) dispatchCreateCommentWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -136,7 +136,7 @@ func (ic *InterfaceClient) dispatchCreateDesignWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -160,7 +160,7 @@ func (ic *InterfaceClient) dispatchCreateDesignAutofillJobWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design-autofill-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design-autofill-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -184,7 +184,7 @@ func (ic *InterfaceClient) dispatchCreateDesignExportJobWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design-export-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design-export-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -232,7 +232,7 @@ func (ic *InterfaceClient) dispatchCreateDesignImportJobWithBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -256,7 +256,7 @@ func (ic *InterfaceClient) dispatchCreateDesignMergeJobWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design-merge-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design-merge-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -280,7 +280,7 @@ func (ic *InterfaceClient) dispatchCreateDesignResizeJobWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-design-resize-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-design-resize-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -304,7 +304,7 @@ func (ic *InterfaceClient) dispatchCreateFolderWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-folder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-folder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -328,7 +328,7 @@ func (ic *InterfaceClient) dispatchCreateImageToDesignImportJobWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-image-to-design-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-image-to-design-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -352,7 +352,7 @@ func (ic *InterfaceClient) dispatchCreateImageTransformationJobWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-image-transformation-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-image-transformation-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -376,7 +376,7 @@ func (ic *InterfaceClient) dispatchCreatePrintPartnerDesignWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-print-partner-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-print-partner-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -400,7 +400,7 @@ func (ic *InterfaceClient) dispatchCreatePrintPartnerDesignExportJobWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-print-partner-design-export-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-print-partner-design-export-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -432,7 +432,7 @@ func (ic *InterfaceClient) dispatchCreateReplyWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-reply: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-reply: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -463,7 +463,7 @@ func (ic *InterfaceClient) dispatchCreateThreadWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-thread: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-thread: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -487,7 +487,7 @@ func (ic *InterfaceClient) dispatchCreateUrlAssetUploadJobWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-url-asset-upload-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-url-asset-upload-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -511,7 +511,7 @@ func (ic *InterfaceClient) dispatchCreateUrlImportJobWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.create-url-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.create-url-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -535,7 +535,7 @@ func (ic *InterfaceClient) dispatchDeleteAssetWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.delete-asset: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.delete-asset: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -559,7 +559,7 @@ func (ic *InterfaceClient) dispatchDeleteFolderWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.delete-folder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.delete-folder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -583,7 +583,7 @@ func (ic *InterfaceClient) dispatchExchangeAccessTokenWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.exchange-access-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.exchange-access-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -607,7 +607,7 @@ func (ic *InterfaceClient) dispatchGetAppJwksWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-app-jwks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-app-jwks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -631,7 +631,7 @@ func (ic *InterfaceClient) dispatchGetAssetWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-asset: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-asset: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -655,7 +655,7 @@ func (ic *InterfaceClient) dispatchGetAssetUploadJobWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-asset-upload-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-asset-upload-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -679,7 +679,7 @@ func (ic *InterfaceClient) dispatchGetBrandTemplateWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-brand-template: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-brand-template: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -703,7 +703,7 @@ func (ic *InterfaceClient) dispatchGetBrandTemplateDatasetWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-brand-template-dataset: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-brand-template-dataset: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -727,7 +727,7 @@ func (ic *InterfaceClient) dispatchGetDesignWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -751,7 +751,7 @@ func (ic *InterfaceClient) dispatchGetDesignAnalyticsWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-analytics: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-analytics: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -782,7 +782,7 @@ func (ic *InterfaceClient) dispatchGetDesignAnalyticsLinksWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-analytics-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-analytics-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -813,7 +813,7 @@ func (ic *InterfaceClient) dispatchGetDesignAnalyticsPageViewsWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-analytics-page-views: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-analytics-page-views: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -844,7 +844,7 @@ func (ic *InterfaceClient) dispatchGetDesignAnalyticsViewersWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-analytics-viewers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-analytics-viewers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -875,7 +875,7 @@ func (ic *InterfaceClient) dispatchGetDesignAnalyticsViewsOverTimeWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-analytics-views-over-time: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-analytics-views-over-time: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -899,7 +899,7 @@ func (ic *InterfaceClient) dispatchGetDesignAutofillJobWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-autofill-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-autofill-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -923,7 +923,7 @@ func (ic *InterfaceClient) dispatchGetDesignDatasetWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-dataset: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-dataset: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -947,7 +947,7 @@ func (ic *InterfaceClient) dispatchGetDesignExportFormatsWithResponse(ctx contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-export-formats: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-export-formats: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -971,7 +971,7 @@ func (ic *InterfaceClient) dispatchGetDesignExportJobWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-export-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-export-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -995,7 +995,7 @@ func (ic *InterfaceClient) dispatchGetDesignImportJobWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1019,7 +1019,7 @@ func (ic *InterfaceClient) dispatchGetDesignMergeJobWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-merge-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-merge-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1050,7 +1050,7 @@ func (ic *InterfaceClient) dispatchGetDesignPagesWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-pages: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-pages: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1074,7 +1074,7 @@ func (ic *InterfaceClient) dispatchGetDesignResizeJobWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-design-resize-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-design-resize-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1098,7 +1098,7 @@ func (ic *InterfaceClient) dispatchGetFolderWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-folder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-folder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1122,7 +1122,7 @@ func (ic *InterfaceClient) dispatchGetImageToDesignImportJobWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-image-to-design-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-image-to-design-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1146,7 +1146,7 @@ func (ic *InterfaceClient) dispatchGetImageTransformationJobWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-image-transformation-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-image-transformation-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1163,7 +1163,7 @@ func (ic *InterfaceClient) dispatchGetOidcJwksWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-oidc-jwks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-oidc-jwks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1194,7 +1194,7 @@ func (ic *InterfaceClient) dispatchGetPrintPartnerDesignWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-print-partner-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-print-partner-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1220,7 +1220,7 @@ func (ic *InterfaceClient) dispatchGetReplyWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-reply: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-reply: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1237,7 +1237,7 @@ func (ic *InterfaceClient) dispatchGetSigningPublicKeysWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-signing-public-keys: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-signing-public-keys: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1262,7 +1262,7 @@ func (ic *InterfaceClient) dispatchGetThreadWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-thread: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-thread: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1286,7 +1286,7 @@ func (ic *InterfaceClient) dispatchGetUrlAssetUploadJobWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-url-asset-upload-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-url-asset-upload-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1310,7 +1310,7 @@ func (ic *InterfaceClient) dispatchGetUrlImportJobWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-url-import-job: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-url-import-job: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1327,7 +1327,7 @@ func (ic *InterfaceClient) dispatchGetUserCapabilitiesWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-user-capabilities: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-user-capabilities: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1344,7 +1344,7 @@ func (ic *InterfaceClient) dispatchGetUserProfileWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.get-user-profile: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.get-user-profile: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1368,7 +1368,7 @@ func (ic *InterfaceClient) dispatchIntrospectTokenWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.introspect-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.introspect-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1392,7 +1392,7 @@ func (ic *InterfaceClient) dispatchListBrandTemplatesWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.list-brand-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.list-brand-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1416,7 +1416,7 @@ func (ic *InterfaceClient) dispatchListDesignsWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.list-designs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.list-designs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1447,7 +1447,7 @@ func (ic *InterfaceClient) dispatchListFolderItemsWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.list-folder-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.list-folder-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1479,7 +1479,7 @@ func (ic *InterfaceClient) dispatchListRepliesWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.list-replies: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.list-replies: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1503,7 +1503,7 @@ func (ic *InterfaceClient) dispatchMoveFolderItemWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.move-folder-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.move-folder-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1527,7 +1527,7 @@ func (ic *InterfaceClient) dispatchPublishBrandTemplateWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.publish-brand-template: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.publish-brand-template: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1551,7 +1551,7 @@ func (ic *InterfaceClient) dispatchRevokeTokensWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.revoke-tokens: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.revoke-tokens: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1582,7 +1582,7 @@ func (ic *InterfaceClient) dispatchUpdateAssetWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.update-asset: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.update-asset: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1613,7 +1613,7 @@ func (ic *InterfaceClient) dispatchUpdateFolderWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.update-folder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.update-folder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1630,7 +1630,7 @@ func (ic *InterfaceClient) dispatchUserInfoWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.user-info: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.user-info: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1647,7 +1647,7 @@ func (ic *InterfaceClient) dispatchUsersMeWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("canva.users-me: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("canva.users-me: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

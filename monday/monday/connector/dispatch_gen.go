@@ -232,7 +232,7 @@ func (e *endpoint) call(ctx context.Context, function, query string, inputs json
 	}
 
 	if resp.StatusCode >= 400 {
-		return nil, fmt.Errorf("monday.%s: HTTP %d: %s", function, resp.StatusCode, string(respBody))
+		return nil, fmt.Errorf("monday.%s: %w", function, &connector.HTTPError{Status: resp.StatusCode, Body: string(respBody)})
 	}
 
 	var out graphqlResponse

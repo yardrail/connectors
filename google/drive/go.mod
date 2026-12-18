@@ -3,7 +3,7 @@ module github.com/yardrail/connectors/google/drive
 go 1.27.1
 
 require (
-	github.com/yardrail/connectors/connector v0.0.0-20261120214859-5af901c4a7b8
+	github.com/yardrail/connectors/connector v0.0.0-20261218225619-e8c5dc761507
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.312.0
 )

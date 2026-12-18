@@ -68,7 +68,7 @@ func (ic *InterfaceClient) dispatchCreateAccountWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -100,7 +100,7 @@ func (ic *InterfaceClient) dispatchCreateAttachableWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-attachable: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-attachable: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -132,7 +132,7 @@ func (ic *InterfaceClient) dispatchCreateBillWithResponse(ctx context.Context, c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-bill: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-bill: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -164,7 +164,7 @@ func (ic *InterfaceClient) dispatchCreateBillPaymentWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-bill-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-bill-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -196,7 +196,7 @@ func (ic *InterfaceClient) dispatchCreateBudgetWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-budget: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-budget: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -228,7 +228,7 @@ func (ic *InterfaceClient) dispatchCreateChangeOrderWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-change-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-change-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -260,7 +260,7 @@ func (ic *InterfaceClient) dispatchCreateClassWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-class: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-class: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -292,7 +292,7 @@ func (ic *InterfaceClient) dispatchCreateCompanyCurrencyWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-company-currency: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-company-currency: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -324,7 +324,7 @@ func (ic *InterfaceClient) dispatchCreateCreditCardPaymentTxnWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-credit-card-payment-txn: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-credit-card-payment-txn: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -356,7 +356,7 @@ func (ic *InterfaceClient) dispatchCreateCreditMemoWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-credit-memo: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-credit-memo: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -388,7 +388,7 @@ func (ic *InterfaceClient) dispatchCreateCustomerWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-customer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-customer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -420,7 +420,7 @@ func (ic *InterfaceClient) dispatchCreateDepartmentWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-department: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-department: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -452,7 +452,7 @@ func (ic *InterfaceClient) dispatchCreateDepositWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-deposit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-deposit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -484,7 +484,7 @@ func (ic *InterfaceClient) dispatchCreateEmployeeWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-employee: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-employee: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -516,7 +516,7 @@ func (ic *InterfaceClient) dispatchCreateEstimateWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-estimate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-estimate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -548,7 +548,7 @@ func (ic *InterfaceClient) dispatchCreateInventoryAdjustmentWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-inventory-adjustment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-inventory-adjustment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -580,7 +580,7 @@ func (ic *InterfaceClient) dispatchCreateInvoiceWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -612,7 +612,7 @@ func (ic *InterfaceClient) dispatchCreateItemWithResponse(ctx context.Context, c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -644,7 +644,7 @@ func (ic *InterfaceClient) dispatchCreateJournalCodeWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-journal-code: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-journal-code: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -676,7 +676,7 @@ func (ic *InterfaceClient) dispatchCreateJournalEntryWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-journal-entry: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-journal-entry: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -708,7 +708,7 @@ func (ic *InterfaceClient) dispatchCreatePaymentWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -740,7 +740,7 @@ func (ic *InterfaceClient) dispatchCreatePaymentMethodWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -772,7 +772,7 @@ func (ic *InterfaceClient) dispatchCreatePurchaseWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-purchase: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-purchase: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -804,7 +804,7 @@ func (ic *InterfaceClient) dispatchCreatePurchaseOrderWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-purchase-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-purchase-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -836,7 +836,7 @@ func (ic *InterfaceClient) dispatchCreateRecurringTransactionWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-recurring-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-recurring-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -868,7 +868,7 @@ func (ic *InterfaceClient) dispatchCreateRefundReceiptWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-refund-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-refund-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -900,7 +900,7 @@ func (ic *InterfaceClient) dispatchCreateSalesReceiptWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-sales-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-sales-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -932,7 +932,7 @@ func (ic *InterfaceClient) dispatchCreateTaxAgencyWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-tax-agency: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-tax-agency: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -964,7 +964,7 @@ func (ic *InterfaceClient) dispatchCreateTaxserviceWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-taxservice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-taxservice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -996,7 +996,7 @@ func (ic *InterfaceClient) dispatchCreateTermWithResponse(ctx context.Context, c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-term: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-term: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1028,7 +1028,7 @@ func (ic *InterfaceClient) dispatchCreateTimeActivityWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-time-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-time-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1060,7 +1060,7 @@ func (ic *InterfaceClient) dispatchCreateTransferWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1092,7 +1092,7 @@ func (ic *InterfaceClient) dispatchCreateVendorWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-vendor: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-vendor: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1124,7 +1124,7 @@ func (ic *InterfaceClient) dispatchCreateVendorCreditWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.create-vendor-credit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.create-vendor-credit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1156,7 +1156,7 @@ func (ic *InterfaceClient) dispatchGetEstimatePDFWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.get-estimate-p-d-f: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.get-estimate-p-d-f: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -1193,7 +1193,7 @@ func (ic *InterfaceClient) dispatchGetInvoicePDFWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.get-invoice-p-d-f: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.get-invoice-p-d-f: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -1230,7 +1230,7 @@ func (ic *InterfaceClient) dispatchGetSalesReceiptPDFWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.get-sales-receipt-p-d-f: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.get-sales-receipt-p-d-f: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -1260,7 +1260,7 @@ func (ic *InterfaceClient) dispatchQueryAccountWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.query-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.query-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1292,7 +1292,7 @@ func (ic *InterfaceClient) dispatchReadAccountWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1324,7 +1324,7 @@ func (ic *InterfaceClient) dispatchReadAttachableWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-attachable: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-attachable: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1356,7 +1356,7 @@ func (ic *InterfaceClient) dispatchReadBillWithResponse(ctx context.Context, con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-bill: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-bill: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1388,7 +1388,7 @@ func (ic *InterfaceClient) dispatchReadBillPaymentWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-bill-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-bill-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1420,7 +1420,7 @@ func (ic *InterfaceClient) dispatchReadBudgetWithResponse(ctx context.Context, c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-budget: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-budget: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1452,7 +1452,7 @@ func (ic *InterfaceClient) dispatchReadChangeOrderWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-change-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-change-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1484,7 +1484,7 @@ func (ic *InterfaceClient) dispatchReadClassWithResponse(ctx context.Context, co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-class: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-class: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1516,7 +1516,7 @@ func (ic *InterfaceClient) dispatchReadCompanyCurrencyWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-company-currency: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-company-currency: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1548,7 +1548,7 @@ func (ic *InterfaceClient) dispatchReadCompanyInfoWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-company-info: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-company-info: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1580,7 +1580,7 @@ func (ic *InterfaceClient) dispatchReadCreditCardPaymentTxnWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-credit-card-payment-txn: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-credit-card-payment-txn: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1612,7 +1612,7 @@ func (ic *InterfaceClient) dispatchReadCreditMemoWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-credit-memo: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-credit-memo: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1644,7 +1644,7 @@ func (ic *InterfaceClient) dispatchReadCustomerWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-customer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-customer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1676,7 +1676,7 @@ func (ic *InterfaceClient) dispatchReadCustomerTypeWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-customer-type: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-customer-type: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1708,7 +1708,7 @@ func (ic *InterfaceClient) dispatchReadDepartmentWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-department: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-department: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1740,7 +1740,7 @@ func (ic *InterfaceClient) dispatchReadDepositWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-deposit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-deposit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1772,7 +1772,7 @@ func (ic *InterfaceClient) dispatchReadEmployeeWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-employee: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-employee: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1804,7 +1804,7 @@ func (ic *InterfaceClient) dispatchReadEntitlementsWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-entitlements: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-entitlements: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1836,7 +1836,7 @@ func (ic *InterfaceClient) dispatchReadEstimateWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-estimate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-estimate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1868,7 +1868,7 @@ func (ic *InterfaceClient) dispatchReadInventoryAdjustmentWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-inventory-adjustment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-inventory-adjustment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1900,7 +1900,7 @@ func (ic *InterfaceClient) dispatchReadInvoiceWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1932,7 +1932,7 @@ func (ic *InterfaceClient) dispatchReadItemWithResponse(ctx context.Context, con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1964,7 +1964,7 @@ func (ic *InterfaceClient) dispatchReadJournalCodeWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-journal-code: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-journal-code: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1996,7 +1996,7 @@ func (ic *InterfaceClient) dispatchReadJournalEntryWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-journal-entry: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-journal-entry: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2028,7 +2028,7 @@ func (ic *InterfaceClient) dispatchReadPaymentWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2060,7 +2060,7 @@ func (ic *InterfaceClient) dispatchReadPaymentMethodWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2092,7 +2092,7 @@ func (ic *InterfaceClient) dispatchReadPreferencesWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-preferences: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-preferences: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2124,7 +2124,7 @@ func (ic *InterfaceClient) dispatchReadPurchaseWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-purchase: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-purchase: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2156,7 +2156,7 @@ func (ic *InterfaceClient) dispatchReadPurchaseOrderWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-purchase-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-purchase-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2188,7 +2188,7 @@ func (ic *InterfaceClient) dispatchReadRecurringTransactionWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-recurring-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-recurring-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2220,7 +2220,7 @@ func (ic *InterfaceClient) dispatchReadRefundReceiptWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-refund-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-refund-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2252,7 +2252,7 @@ func (ic *InterfaceClient) dispatchReadReimburseChargeWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-reimburse-charge: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-reimburse-charge: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2284,7 +2284,7 @@ func (ic *InterfaceClient) dispatchReadSalesReceiptWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-sales-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-sales-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2316,7 +2316,7 @@ func (ic *InterfaceClient) dispatchReadTaxAgencyWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-tax-agency: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-tax-agency: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2348,7 +2348,7 @@ func (ic *InterfaceClient) dispatchReadTaxClassificationWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-tax-classification: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-tax-classification: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2380,7 +2380,7 @@ func (ic *InterfaceClient) dispatchReadTaxCodeWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-tax-code: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-tax-code: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2412,7 +2412,7 @@ func (ic *InterfaceClient) dispatchReadTaxPaymentWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-tax-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-tax-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2444,7 +2444,7 @@ func (ic *InterfaceClient) dispatchReadTaxRateWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-tax-rate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-tax-rate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2476,7 +2476,7 @@ func (ic *InterfaceClient) dispatchReadTermWithResponse(ctx context.Context, con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-term: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-term: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2508,7 +2508,7 @@ func (ic *InterfaceClient) dispatchReadTimeActivityWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-time-activity: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-time-activity: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2540,7 +2540,7 @@ func (ic *InterfaceClient) dispatchReadTransferWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2572,7 +2572,7 @@ func (ic *InterfaceClient) dispatchReadVendorWithResponse(ctx context.Context, c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-vendor: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-vendor: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2604,7 +2604,7 @@ func (ic *InterfaceClient) dispatchReadVendorCreditWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.read-vendor-credit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.read-vendor-credit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2643,7 +2643,7 @@ func (ic *InterfaceClient) dispatchSendCreditMemoWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-credit-memo: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-credit-memo: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2682,7 +2682,7 @@ func (ic *InterfaceClient) dispatchSendEstimateWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-estimate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-estimate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2721,7 +2721,7 @@ func (ic *InterfaceClient) dispatchSendInvoiceWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2760,7 +2760,7 @@ func (ic *InterfaceClient) dispatchSendPaymentWithResponse(ctx context.Context, 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2799,7 +2799,7 @@ func (ic *InterfaceClient) dispatchSendPurchaseOrderWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-purchase-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-purchase-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2838,7 +2838,7 @@ func (ic *InterfaceClient) dispatchSendRefundReceiptWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-refund-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-refund-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2877,7 +2877,7 @@ func (ic *InterfaceClient) dispatchSendSalesReceiptWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.send-sales-receipt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.send-sales-receipt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2909,7 +2909,7 @@ func (ic *InterfaceClient) dispatchUpdateCompanyInfoWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.update-company-info: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.update-company-info: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2941,7 +2941,7 @@ func (ic *InterfaceClient) dispatchUpdateExchangeRateWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.update-exchange-rate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.update-exchange-rate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2973,7 +2973,7 @@ func (ic *InterfaceClient) dispatchUpdatePreferencesWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("quickbooks-account.update-preferences: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("quickbooks-account.update-preferences: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

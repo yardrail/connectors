@@ -62,7 +62,7 @@ func (ic *InterfaceClient) dispatchCreateACommentWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.create-a-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.create-a-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -93,7 +93,7 @@ func (ic *InterfaceClient) dispatchCreateADataSourceWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.create-a-data-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.create-a-data-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -124,7 +124,7 @@ func (ic *InterfaceClient) dispatchDeleteABlockWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.delete-a-block: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.delete-a-block: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -155,7 +155,7 @@ func (ic *InterfaceClient) dispatchGetBlockChildrenWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.get-block-children: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.get-block-children: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -179,7 +179,7 @@ func (ic *InterfaceClient) dispatchGetSelfWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.get-self: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.get-self: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -210,7 +210,7 @@ func (ic *InterfaceClient) dispatchGetUserWithResponse(ctx context.Context, _ ma
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.get-user: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.get-user: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -234,7 +234,7 @@ func (ic *InterfaceClient) dispatchGetUsersWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.get-users: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.get-users: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -265,7 +265,7 @@ func (ic *InterfaceClient) dispatchListDataSourceTemplatesWithResponse(ctx conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.list-data-source-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.list-data-source-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -303,7 +303,7 @@ func (ic *InterfaceClient) dispatchMovePageWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.move-page: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.move-page: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -341,7 +341,7 @@ func (ic *InterfaceClient) dispatchPatchBlockChildrenWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.patch-block-children: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.patch-block-children: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -379,7 +379,7 @@ func (ic *InterfaceClient) dispatchPatchPageWithResponse(ctx context.Context, _ 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.patch-page: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.patch-page: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -410,7 +410,7 @@ func (ic *InterfaceClient) dispatchPostPageWithResponse(ctx context.Context, _ m
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.post-page: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.post-page: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -441,7 +441,7 @@ func (ic *InterfaceClient) dispatchPostSearchWithResponse(ctx context.Context, _
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.post-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.post-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -479,7 +479,7 @@ func (ic *InterfaceClient) dispatchQueryDataSourceWithResponse(ctx context.Conte
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.query-data-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.query-data-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -510,7 +510,7 @@ func (ic *InterfaceClient) dispatchRetrieveABlockWithResponse(ctx context.Contex
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-block: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-block: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -534,7 +534,7 @@ func (ic *InterfaceClient) dispatchRetrieveACommentWithResponse(ctx context.Cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-comment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-comment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -565,7 +565,7 @@ func (ic *InterfaceClient) dispatchRetrieveADataSourceWithResponse(ctx context.C
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-data-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-data-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -596,7 +596,7 @@ func (ic *InterfaceClient) dispatchRetrieveADatabaseWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-database: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-database: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -627,7 +627,7 @@ func (ic *InterfaceClient) dispatchRetrieveAPageWithResponse(ctx context.Context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-page: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-page: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -659,7 +659,7 @@ func (ic *InterfaceClient) dispatchRetrieveAPagePropertyWithResponse(ctx context
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-a-page-property: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-a-page-property: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -690,7 +690,7 @@ func (ic *InterfaceClient) dispatchRetrievePageMarkdownWithResponse(ctx context.
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.retrieve-page-markdown: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.retrieve-page-markdown: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -728,7 +728,7 @@ func (ic *InterfaceClient) dispatchUpdateABlockWithResponse(ctx context.Context,
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.update-a-block: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.update-a-block: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -766,7 +766,7 @@ func (ic *InterfaceClient) dispatchUpdateADataSourceWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.update-a-data-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.update-a-data-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -804,7 +804,7 @@ func (ic *InterfaceClient) dispatchUpdatePageMarkdownWithResponse(ctx context.Co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("notion.update-page-markdown: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("notion.update-page-markdown: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

@@ -130,12 +130,6 @@ func TestDispatchResponse(t *testing.T) {
 			body:    `{"data":{"rename_widget":null},"errors":[{"message":"widget is locked"},{"message":"try later"}]}`,
 			wantErr: "widget is locked; try later",
 		},
-		{
-			name:    "HTTP error",
-			status:  http.StatusUnauthorized,
-			body:    `{"error_message":"bad token"}`,
-			wantErr: "HTTP 401",
-		},
 	}
 
 	for _, tt := range tests {
@@ -167,6 +161,36 @@ func TestDispatchResponse(t *testing.T) {
 				t.Errorf("data = %s, want %s", raw, tt.wantData)
 			}
 		})
+	}
+}
+
+func TestDispatchHTTPError(t *testing.T) {
+	t.Parallel()
+
+	srv, _ := newServer(t, http.StatusBadRequest, `{"error_message":"bad query"}`)
+
+	_, err := call(t, srv, "rename-widget", `{"widgetId":"7","name":"new"}`)
+
+	var httpErr *connector.HTTPError
+	if !errors.As(err, &httpErr) || httpErr.Status != http.StatusBadRequest {
+		t.Fatalf("error = %v, want *connector.HTTPError with Status 400", err)
+	}
+
+	if want := `graphqlfixture.rename-widget: HTTP 400: {"error_message":"bad query"}`; err.Error() != want {
+		t.Errorf("error = %q, want %q", err.Error(), want)
+	}
+}
+
+func TestDispatchGraphQLErrorsAreNotHTTPError(t *testing.T) {
+	t.Parallel()
+
+	srv, _ := newServer(t, http.StatusOK, `{"data":null,"errors":[{"message":"widget is locked"}]}`)
+
+	_, err := call(t, srv, "rename-widget", `{"widgetId":"7","name":"new"}`)
+
+	var httpErr *connector.HTTPError
+	if !errors.Is(err, errGraphQL) || errors.As(err, &httpErr) {
+		t.Errorf("error = %v, want one wrapping errGraphQL and no HTTPError", err)
 	}
 }
 

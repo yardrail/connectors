@@ -71,7 +71,7 @@ func (ic *InterfaceClient) dispatchDeleteAccountsAccountWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-accounts-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-accounts-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -103,7 +103,7 @@ func (ic *InterfaceClient) dispatchDeleteAccountsAccountBankAccountsIdWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-accounts-account-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-accounts-account-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -135,7 +135,7 @@ func (ic *InterfaceClient) dispatchDeleteAccountsAccountExternalAccountsIdWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-accounts-account-external-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-accounts-account-external-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -167,7 +167,7 @@ func (ic *InterfaceClient) dispatchDeleteAccountsAccountPeoplePersonWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-accounts-account-people-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-accounts-account-people-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -199,7 +199,7 @@ func (ic *InterfaceClient) dispatchDeleteAccountsAccountPersonsPersonWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-accounts-account-persons-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-accounts-account-persons-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -230,7 +230,7 @@ func (ic *InterfaceClient) dispatchDeleteApplePayDomainsDomainWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-apple-pay-domains-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-apple-pay-domains-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -261,7 +261,7 @@ func (ic *InterfaceClient) dispatchDeleteCouponsCouponWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-coupons-coupon: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-coupons-coupon: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -292,7 +292,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -324,7 +324,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerBankAccountsIdWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -356,7 +356,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerCardsIdWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-cards-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-cards-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -387,7 +387,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerDiscountWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -419,7 +419,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerSourcesIdWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-sources-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-sources-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -451,7 +451,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerSubscriptionsSubscript
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -483,7 +483,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerSubscriptionsSubscript
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-subscriptions-subscription-exposed-id-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-subscriptions-subscription-exposed-id-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -515,7 +515,7 @@ func (ic *InterfaceClient) dispatchDeleteCustomersCustomerTaxIdsIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-customers-customer-tax-ids-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-customers-customer-tax-ids-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -546,7 +546,7 @@ func (ic *InterfaceClient) dispatchDeleteEphemeralKeysKeyWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-ephemeral-keys-key: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-ephemeral-keys-key: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -577,7 +577,7 @@ func (ic *InterfaceClient) dispatchDeleteInvoiceitemsInvoiceitemWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-invoiceitems-invoiceitem: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-invoiceitems-invoiceitem: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -608,7 +608,7 @@ func (ic *InterfaceClient) dispatchDeleteInvoicesInvoiceWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-invoices-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-invoices-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -639,7 +639,7 @@ func (ic *InterfaceClient) dispatchDeletePlansPlanWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-plans-plan: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-plans-plan: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -670,7 +670,7 @@ func (ic *InterfaceClient) dispatchDeleteProductsIdWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -702,7 +702,7 @@ func (ic *InterfaceClient) dispatchDeleteProductsProductFeaturesIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-products-product-features-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-products-product-features-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -733,7 +733,7 @@ func (ic *InterfaceClient) dispatchDeleteRadarValueListItemsItemWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-radar-value-list-items-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-radar-value-list-items-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -764,7 +764,7 @@ func (ic *InterfaceClient) dispatchDeleteRadarValueListsValueListWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-radar-value-lists-value-list: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-radar-value-lists-value-list: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -795,7 +795,7 @@ func (ic *InterfaceClient) dispatchDeleteSubscriptionItemsItemWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-subscription-items-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-subscription-items-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -826,7 +826,7 @@ func (ic *InterfaceClient) dispatchDeleteSubscriptionsSubscriptionExposedIdWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -857,7 +857,7 @@ func (ic *InterfaceClient) dispatchDeleteSubscriptionsSubscriptionExposedIdDisco
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-subscriptions-subscription-exposed-id-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-subscriptions-subscription-exposed-id-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -888,7 +888,7 @@ func (ic *InterfaceClient) dispatchDeleteTaxIdsIdWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-tax-ids-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-tax-ids-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -919,7 +919,7 @@ func (ic *InterfaceClient) dispatchDeleteTerminalConfigurationsConfigurationWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-terminal-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-terminal-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -950,7 +950,7 @@ func (ic *InterfaceClient) dispatchDeleteTerminalLocationsLocationWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-terminal-locations-location: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-terminal-locations-location: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -981,7 +981,7 @@ func (ic *InterfaceClient) dispatchDeleteTerminalReadersReaderWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-terminal-readers-reader: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-terminal-readers-reader: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1012,7 +1012,7 @@ func (ic *InterfaceClient) dispatchDeleteTestHelpersTestClocksTestClockWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-test-helpers-test-clocks-test-clock: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-test-helpers-test-clocks-test-clock: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1043,7 +1043,7 @@ func (ic *InterfaceClient) dispatchDeleteWebhookEndpointsWebhookEndpointWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.delete-webhook-endpoints-webhook-endpoint: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.delete-webhook-endpoints-webhook-endpoint: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1074,7 +1074,7 @@ func (ic *InterfaceClient) dispatchGetAccountWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1105,7 +1105,7 @@ func (ic *InterfaceClient) dispatchGetAccountsWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1143,7 +1143,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1182,7 +1182,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountBankAccountsIdWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1220,7 +1220,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountCapabilitiesWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-capabilities: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-capabilities: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1259,7 +1259,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountCapabilitiesCapabilityWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-capabilities-capability: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-capabilities-capability: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1297,7 +1297,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountExternalAccountsWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-external-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-external-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1336,7 +1336,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountExternalAccountsIdWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-external-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-external-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1374,7 +1374,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountPeopleWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-people: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-people: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1413,7 +1413,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountPeoplePersonWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-people-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-people-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1451,7 +1451,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountPersonsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-persons: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-persons: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1490,7 +1490,7 @@ func (ic *InterfaceClient) dispatchGetAccountsAccountPersonsPersonWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-accounts-account-persons-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-accounts-account-persons-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1521,7 +1521,7 @@ func (ic *InterfaceClient) dispatchGetApplePayDomainsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apple-pay-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apple-pay-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1559,7 +1559,7 @@ func (ic *InterfaceClient) dispatchGetApplePayDomainsDomainWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apple-pay-domains-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apple-pay-domains-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1590,7 +1590,7 @@ func (ic *InterfaceClient) dispatchGetApplicationFeesWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-application-fees: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-application-fees: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1629,7 +1629,7 @@ func (ic *InterfaceClient) dispatchGetApplicationFeesFeeRefundsIdWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-application-fees-fee-refunds-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-application-fees-fee-refunds-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1667,7 +1667,7 @@ func (ic *InterfaceClient) dispatchGetApplicationFeesIdWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-application-fees-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-application-fees-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1705,7 +1705,7 @@ func (ic *InterfaceClient) dispatchGetApplicationFeesIdRefundsWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-application-fees-id-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-application-fees-id-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1736,7 +1736,7 @@ func (ic *InterfaceClient) dispatchGetAppsInstallsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apps-installs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apps-installs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1774,7 +1774,7 @@ func (ic *InterfaceClient) dispatchGetAppsInstallsIdWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apps-installs-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apps-installs-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1805,7 +1805,7 @@ func (ic *InterfaceClient) dispatchGetAppsSecretsWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apps-secrets: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apps-secrets: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1836,7 +1836,7 @@ func (ic *InterfaceClient) dispatchGetAppsSecretsFindWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-apps-secrets-find: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-apps-secrets-find: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1867,7 +1867,7 @@ func (ic *InterfaceClient) dispatchGetBalanceWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1898,7 +1898,7 @@ func (ic *InterfaceClient) dispatchGetBalanceHistoryWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance-history: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance-history: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1936,7 +1936,7 @@ func (ic *InterfaceClient) dispatchGetBalanceHistoryIdWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance-history-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance-history-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1967,7 +1967,7 @@ func (ic *InterfaceClient) dispatchGetBalanceSettingsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -1998,7 +1998,7 @@ func (ic *InterfaceClient) dispatchGetBalanceTransactionsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2036,7 +2036,7 @@ func (ic *InterfaceClient) dispatchGetBalanceTransactionsIdWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-balance-transactions-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-balance-transactions-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2067,7 +2067,7 @@ func (ic *InterfaceClient) dispatchGetBillingAlertsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-alerts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-alerts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2105,7 +2105,7 @@ func (ic *InterfaceClient) dispatchGetBillingAlertsIdWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-alerts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-alerts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2136,7 +2136,7 @@ func (ic *InterfaceClient) dispatchGetBillingCreditBalanceSummaryWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-credit-balance-summary: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-credit-balance-summary: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2167,7 +2167,7 @@ func (ic *InterfaceClient) dispatchGetBillingCreditBalanceTransactionsWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-credit-balance-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-credit-balance-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2205,7 +2205,7 @@ func (ic *InterfaceClient) dispatchGetBillingCreditBalanceTransactionsIdWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-credit-balance-transactions-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-credit-balance-transactions-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2236,7 +2236,7 @@ func (ic *InterfaceClient) dispatchGetBillingCreditGrantsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-credit-grants: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-credit-grants: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2274,7 +2274,7 @@ func (ic *InterfaceClient) dispatchGetBillingCreditGrantsIdWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-credit-grants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-credit-grants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2305,7 +2305,7 @@ func (ic *InterfaceClient) dispatchGetBillingFeedbackOptionsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-feedback-options: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-feedback-options: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2343,7 +2343,7 @@ func (ic *InterfaceClient) dispatchGetBillingFeedbackOptionsIdWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-feedback-options-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-feedback-options-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2374,7 +2374,7 @@ func (ic *InterfaceClient) dispatchGetBillingMetersWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-meters: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-meters: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2412,7 +2412,7 @@ func (ic *InterfaceClient) dispatchGetBillingMetersIdWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-meters-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-meters-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2450,7 +2450,7 @@ func (ic *InterfaceClient) dispatchGetBillingMetersIdEventSummariesWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-meters-id-event-summaries: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-meters-id-event-summaries: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2481,7 +2481,7 @@ func (ic *InterfaceClient) dispatchGetBillingPortalConfigurationsWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-portal-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-portal-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2519,7 +2519,7 @@ func (ic *InterfaceClient) dispatchGetBillingPortalConfigurationsConfigurationWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-billing-portal-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-billing-portal-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2550,7 +2550,7 @@ func (ic *InterfaceClient) dispatchGetChargesWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2588,7 +2588,7 @@ func (ic *InterfaceClient) dispatchGetChargesChargeWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges-charge: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges-charge: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2626,7 +2626,7 @@ func (ic *InterfaceClient) dispatchGetChargesChargeDisputeWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges-charge-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges-charge-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2664,7 +2664,7 @@ func (ic *InterfaceClient) dispatchGetChargesChargeRefundsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges-charge-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges-charge-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2703,7 +2703,7 @@ func (ic *InterfaceClient) dispatchGetChargesChargeRefundsRefundWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges-charge-refunds-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges-charge-refunds-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2734,7 +2734,7 @@ func (ic *InterfaceClient) dispatchGetChargesSearchWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-charges-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-charges-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2765,7 +2765,7 @@ func (ic *InterfaceClient) dispatchGetCheckoutSessionsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-checkout-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-checkout-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2803,7 +2803,7 @@ func (ic *InterfaceClient) dispatchGetCheckoutSessionsSessionWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-checkout-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-checkout-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2841,7 +2841,7 @@ func (ic *InterfaceClient) dispatchGetCheckoutSessionsSessionLineItemsWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-checkout-sessions-session-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-checkout-sessions-session-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2872,7 +2872,7 @@ func (ic *InterfaceClient) dispatchGetClimateOrdersWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-orders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-orders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2910,7 +2910,7 @@ func (ic *InterfaceClient) dispatchGetClimateOrdersOrderWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-orders-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-orders-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2941,7 +2941,7 @@ func (ic *InterfaceClient) dispatchGetClimateProductsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-products: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-products: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -2979,7 +2979,7 @@ func (ic *InterfaceClient) dispatchGetClimateProductsProductWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-products-product: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-products-product: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3010,7 +3010,7 @@ func (ic *InterfaceClient) dispatchGetClimateSuppliersWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-suppliers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-suppliers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3048,7 +3048,7 @@ func (ic *InterfaceClient) dispatchGetClimateSuppliersSupplierWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-climate-suppliers-supplier: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-climate-suppliers-supplier: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3086,7 +3086,7 @@ func (ic *InterfaceClient) dispatchGetConfirmationTokensConfirmationTokenWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-confirmation-tokens-confirmation-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-confirmation-tokens-confirmation-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3117,7 +3117,7 @@ func (ic *InterfaceClient) dispatchGetCountrySpecsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-country-specs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-country-specs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3155,7 +3155,7 @@ func (ic *InterfaceClient) dispatchGetCountrySpecsCountryWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-country-specs-country: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-country-specs-country: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3186,7 +3186,7 @@ func (ic *InterfaceClient) dispatchGetCouponsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-coupons: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-coupons: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3224,7 +3224,7 @@ func (ic *InterfaceClient) dispatchGetCouponsCouponWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-coupons-coupon: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-coupons-coupon: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3255,7 +3255,7 @@ func (ic *InterfaceClient) dispatchGetCreditNotesWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-credit-notes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-credit-notes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3293,7 +3293,7 @@ func (ic *InterfaceClient) dispatchGetCreditNotesCreditNoteLinesWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-credit-notes-credit-note-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-credit-notes-credit-note-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3331,7 +3331,7 @@ func (ic *InterfaceClient) dispatchGetCreditNotesIdWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-credit-notes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-credit-notes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3362,7 +3362,7 @@ func (ic *InterfaceClient) dispatchGetCreditNotesPreviewWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-credit-notes-preview: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-credit-notes-preview: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3393,7 +3393,7 @@ func (ic *InterfaceClient) dispatchGetCreditNotesPreviewLinesWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-credit-notes-preview-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-credit-notes-preview-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3424,7 +3424,7 @@ func (ic *InterfaceClient) dispatchGetCustomersWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3462,7 +3462,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3500,7 +3500,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerBalanceTransactionsWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-balance-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-balance-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3539,7 +3539,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerBalanceTransactionsTransa
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-balance-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-balance-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3577,7 +3577,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerBankAccountsWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-bank-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-bank-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3616,7 +3616,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerBankAccountsIdWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3654,7 +3654,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerCardsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-cards: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-cards: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3693,7 +3693,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerCardsIdWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-cards-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-cards-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3731,7 +3731,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerCashBalanceWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3769,7 +3769,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerCashBalanceTransactionsWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3808,7 +3808,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerCashBalanceTransactionsTr
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-cash-balance-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3846,7 +3846,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerDiscountWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3884,7 +3884,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerPaymentMethodsWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-payment-methods: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-payment-methods: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3923,7 +3923,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerPaymentMethodsPaymentMeth
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-payment-methods-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-payment-methods-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -3961,7 +3961,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerSourcesWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-sources: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-sources: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4000,7 +4000,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerSourcesIdWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-sources-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-sources-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4038,7 +4038,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerSubscriptionsWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4077,7 +4077,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerSubscriptionsSubscription
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4116,7 +4116,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerSubscriptionsSubscription
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions-subscription-exposed-id-discount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-subscriptions-subscription-exposed-id-discount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4154,7 +4154,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerTaxIdsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-tax-ids: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-tax-ids: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4193,7 +4193,7 @@ func (ic *InterfaceClient) dispatchGetCustomersCustomerTaxIdsIdWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-customer-tax-ids-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-customer-tax-ids-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4224,7 +4224,7 @@ func (ic *InterfaceClient) dispatchGetCustomersSearchWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-customers-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-customers-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4255,7 +4255,7 @@ func (ic *InterfaceClient) dispatchGetDisputesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-disputes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-disputes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4293,7 +4293,7 @@ func (ic *InterfaceClient) dispatchGetDisputesDisputeWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-disputes-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-disputes-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4324,7 +4324,7 @@ func (ic *InterfaceClient) dispatchGetEntitlementsActiveEntitlementsWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-entitlements-active-entitlements: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-entitlements-active-entitlements: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4362,7 +4362,7 @@ func (ic *InterfaceClient) dispatchGetEntitlementsActiveEntitlementsIdWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-entitlements-active-entitlements-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-entitlements-active-entitlements-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4393,7 +4393,7 @@ func (ic *InterfaceClient) dispatchGetEntitlementsFeaturesWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-entitlements-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-entitlements-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4431,7 +4431,7 @@ func (ic *InterfaceClient) dispatchGetEntitlementsFeaturesIdWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-entitlements-features-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-entitlements-features-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4462,7 +4462,7 @@ func (ic *InterfaceClient) dispatchGetEventsWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-events: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-events: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4500,7 +4500,7 @@ func (ic *InterfaceClient) dispatchGetEventsIdWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-events-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-events-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4531,7 +4531,7 @@ func (ic *InterfaceClient) dispatchGetExchangeRatesWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-exchange-rates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-exchange-rates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4569,7 +4569,7 @@ func (ic *InterfaceClient) dispatchGetExchangeRatesRateIdWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-exchange-rates-rate-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-exchange-rates-rate-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4600,7 +4600,7 @@ func (ic *InterfaceClient) dispatchGetFileLinksWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-file-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-file-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4638,7 +4638,7 @@ func (ic *InterfaceClient) dispatchGetFileLinksLinkWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-file-links-link: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-file-links-link: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4669,7 +4669,7 @@ func (ic *InterfaceClient) dispatchGetFilesWithFormdataBodyWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-files: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-files: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4707,7 +4707,7 @@ func (ic *InterfaceClient) dispatchGetFilesFileWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-files-file: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-files-file: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4738,7 +4738,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsAccountsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4776,7 +4776,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsAccountsAccountWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-accounts-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-accounts-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4814,7 +4814,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsAccountsAccountOwnersW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-accounts-account-owners: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-accounts-account-owners: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4852,7 +4852,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsSessionsSessionWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4883,7 +4883,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsTransactionsWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4921,7 +4921,7 @@ func (ic *InterfaceClient) dispatchGetFinancialConnectionsTransactionsTransactio
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-financial-connections-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-financial-connections-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4952,7 +4952,7 @@ func (ic *InterfaceClient) dispatchGetForwardingRequestsWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-forwarding-requests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-forwarding-requests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -4990,7 +4990,7 @@ func (ic *InterfaceClient) dispatchGetForwardingRequestsIdWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-forwarding-requests-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-forwarding-requests-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5021,7 +5021,7 @@ func (ic *InterfaceClient) dispatchGetIdentityVerificationReportsWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-identity-verification-reports: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-identity-verification-reports: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5059,7 +5059,7 @@ func (ic *InterfaceClient) dispatchGetIdentityVerificationReportsReportWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-identity-verification-reports-report: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-identity-verification-reports-report: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5090,7 +5090,7 @@ func (ic *InterfaceClient) dispatchGetIdentityVerificationSessionsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-identity-verification-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-identity-verification-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5128,7 +5128,7 @@ func (ic *InterfaceClient) dispatchGetIdentityVerificationSessionsSessionWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-identity-verification-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-identity-verification-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5159,7 +5159,7 @@ func (ic *InterfaceClient) dispatchGetInvoicePaymentsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoice-payments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoice-payments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5197,7 +5197,7 @@ func (ic *InterfaceClient) dispatchGetInvoicePaymentsInvoicePaymentWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoice-payments-invoice-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoice-payments-invoice-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5228,7 +5228,7 @@ func (ic *InterfaceClient) dispatchGetInvoiceRenderingTemplatesWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoice-rendering-templates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoice-rendering-templates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5266,7 +5266,7 @@ func (ic *InterfaceClient) dispatchGetInvoiceRenderingTemplatesTemplateWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoice-rendering-templates-template: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoice-rendering-templates-template: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5297,7 +5297,7 @@ func (ic *InterfaceClient) dispatchGetInvoiceitemsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoiceitems: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoiceitems: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5335,7 +5335,7 @@ func (ic *InterfaceClient) dispatchGetInvoiceitemsInvoiceitemWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoiceitems-invoiceitem: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoiceitems-invoiceitem: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5366,7 +5366,7 @@ func (ic *InterfaceClient) dispatchGetInvoicesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoices: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoices: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5404,7 +5404,7 @@ func (ic *InterfaceClient) dispatchGetInvoicesInvoiceWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoices-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoices-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5442,7 +5442,7 @@ func (ic *InterfaceClient) dispatchGetInvoicesInvoiceLinesWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoices-invoice-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoices-invoice-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5473,7 +5473,7 @@ func (ic *InterfaceClient) dispatchGetInvoicesSearchWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-invoices-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-invoices-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5504,7 +5504,7 @@ func (ic *InterfaceClient) dispatchGetIssuingAuthorizationsWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-authorizations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-authorizations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5542,7 +5542,7 @@ func (ic *InterfaceClient) dispatchGetIssuingAuthorizationsAuthorizationWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-authorizations-authorization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-authorizations-authorization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5573,7 +5573,7 @@ func (ic *InterfaceClient) dispatchGetIssuingCardholdersWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-cardholders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-cardholders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5611,7 +5611,7 @@ func (ic *InterfaceClient) dispatchGetIssuingCardholdersCardholderWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-cardholders-cardholder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-cardholders-cardholder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5642,7 +5642,7 @@ func (ic *InterfaceClient) dispatchGetIssuingCardsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-cards: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-cards: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5680,7 +5680,7 @@ func (ic *InterfaceClient) dispatchGetIssuingCardsCardWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-cards-card: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-cards-card: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5711,7 +5711,7 @@ func (ic *InterfaceClient) dispatchGetIssuingDisputesWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-disputes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-disputes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5749,7 +5749,7 @@ func (ic *InterfaceClient) dispatchGetIssuingDisputesDisputeWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-disputes-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-disputes-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5780,7 +5780,7 @@ func (ic *InterfaceClient) dispatchGetIssuingPersonalizationDesignsWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-personalization-designs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-personalization-designs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5818,7 +5818,7 @@ func (ic *InterfaceClient) dispatchGetIssuingPersonalizationDesignsPersonalizati
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-personalization-designs-personalization-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-personalization-designs-personalization-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5849,7 +5849,7 @@ func (ic *InterfaceClient) dispatchGetIssuingPhysicalBundlesWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-physical-bundles: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-physical-bundles: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5887,7 +5887,7 @@ func (ic *InterfaceClient) dispatchGetIssuingPhysicalBundlesPhysicalBundleWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-physical-bundles-physical-bundle: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-physical-bundles-physical-bundle: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5925,7 +5925,7 @@ func (ic *InterfaceClient) dispatchGetIssuingSettlementsSettlementWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-settlements-settlement: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-settlements-settlement: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5956,7 +5956,7 @@ func (ic *InterfaceClient) dispatchGetIssuingTokensWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-tokens: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-tokens: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -5994,7 +5994,7 @@ func (ic *InterfaceClient) dispatchGetIssuingTokensTokenWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-tokens-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-tokens-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6025,7 +6025,7 @@ func (ic *InterfaceClient) dispatchGetIssuingTransactionsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6063,7 +6063,7 @@ func (ic *InterfaceClient) dispatchGetIssuingTransactionsTransactionWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-issuing-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-issuing-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6101,7 +6101,7 @@ func (ic *InterfaceClient) dispatchGetLinkAccountSessionsSessionWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-link-account-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-link-account-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6132,7 +6132,7 @@ func (ic *InterfaceClient) dispatchGetLinkedAccountsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-linked-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-linked-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6170,7 +6170,7 @@ func (ic *InterfaceClient) dispatchGetLinkedAccountsAccountWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-linked-accounts-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-linked-accounts-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6208,7 +6208,7 @@ func (ic *InterfaceClient) dispatchGetLinkedAccountsAccountOwnersWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-linked-accounts-account-owners: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-linked-accounts-account-owners: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6246,7 +6246,7 @@ func (ic *InterfaceClient) dispatchGetMandatesMandateWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-mandates-mandate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-mandates-mandate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6277,7 +6277,7 @@ func (ic *InterfaceClient) dispatchGetPaymentAttemptRecordsWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-attempt-records: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-attempt-records: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6315,7 +6315,7 @@ func (ic *InterfaceClient) dispatchGetPaymentAttemptRecordsIdWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-attempt-records-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-attempt-records-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6346,7 +6346,7 @@ func (ic *InterfaceClient) dispatchGetPaymentIntentsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-intents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-intents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6384,7 +6384,7 @@ func (ic *InterfaceClient) dispatchGetPaymentIntentsIntentWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-intents-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-intents-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6422,7 +6422,7 @@ func (ic *InterfaceClient) dispatchGetPaymentIntentsIntentAmountDetailsLineItems
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-intents-intent-amount-details-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-intents-intent-amount-details-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6453,7 +6453,7 @@ func (ic *InterfaceClient) dispatchGetPaymentIntentsSearchWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-intents-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-intents-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6484,7 +6484,7 @@ func (ic *InterfaceClient) dispatchGetPaymentLinksWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6522,7 +6522,7 @@ func (ic *InterfaceClient) dispatchGetPaymentLinksPaymentLinkWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-links-payment-link: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-links-payment-link: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6560,7 +6560,7 @@ func (ic *InterfaceClient) dispatchGetPaymentLinksPaymentLinkLineItemsWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-links-payment-link-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-links-payment-link-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6591,7 +6591,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodConfigurationsWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-method-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-method-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6629,7 +6629,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodConfigurationsConfigurationWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-method-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-method-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6660,7 +6660,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodDomainsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-method-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-method-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6698,7 +6698,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodDomainsPaymentMethodDomainWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-method-domains-payment-method-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-method-domains-payment-method-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6729,7 +6729,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-methods: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-methods: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6767,7 +6767,7 @@ func (ic *InterfaceClient) dispatchGetPaymentMethodsPaymentMethodWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-methods-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-methods-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6798,7 +6798,7 @@ func (ic *InterfaceClient) dispatchGetPaymentRecordsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-records: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-records: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6836,7 +6836,7 @@ func (ic *InterfaceClient) dispatchGetPaymentRecordsIdWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payment-records-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payment-records-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6867,7 +6867,7 @@ func (ic *InterfaceClient) dispatchGetPayoutsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payouts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payouts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6905,7 +6905,7 @@ func (ic *InterfaceClient) dispatchGetPayoutsPayoutWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-payouts-payout: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-payouts-payout: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6936,7 +6936,7 @@ func (ic *InterfaceClient) dispatchGetPlansWithFormdataBodyWithResponse(ctx cont
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-plans: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-plans: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -6974,7 +6974,7 @@ func (ic *InterfaceClient) dispatchGetPlansPlanWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-plans-plan: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-plans-plan: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7005,7 +7005,7 @@ func (ic *InterfaceClient) dispatchGetPricesWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-prices: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-prices: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7043,7 +7043,7 @@ func (ic *InterfaceClient) dispatchGetPricesPriceWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-prices-price: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-prices-price: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7074,7 +7074,7 @@ func (ic *InterfaceClient) dispatchGetPricesSearchWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-prices-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-prices-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7105,7 +7105,7 @@ func (ic *InterfaceClient) dispatchGetProductCatalogTrialOffersWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-product-catalog-trial-offers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-product-catalog-trial-offers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7143,7 +7143,7 @@ func (ic *InterfaceClient) dispatchGetProductCatalogTrialOffersIdWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-product-catalog-trial-offers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-product-catalog-trial-offers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7174,7 +7174,7 @@ func (ic *InterfaceClient) dispatchGetProductsWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-products: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-products: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7212,7 +7212,7 @@ func (ic *InterfaceClient) dispatchGetProductsIdWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7250,7 +7250,7 @@ func (ic *InterfaceClient) dispatchGetProductsProductFeaturesWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-products-product-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-products-product-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7289,7 +7289,7 @@ func (ic *InterfaceClient) dispatchGetProductsProductFeaturesIdWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-products-product-features-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-products-product-features-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7320,7 +7320,7 @@ func (ic *InterfaceClient) dispatchGetProductsSearchWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-products-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-products-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7351,7 +7351,7 @@ func (ic *InterfaceClient) dispatchGetPromotionCodesWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-promotion-codes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-promotion-codes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7389,7 +7389,7 @@ func (ic *InterfaceClient) dispatchGetPromotionCodesPromotionCodeWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-promotion-codes-promotion-code: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-promotion-codes-promotion-code: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7420,7 +7420,7 @@ func (ic *InterfaceClient) dispatchGetQuotesWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-quotes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-quotes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7458,7 +7458,7 @@ func (ic *InterfaceClient) dispatchGetQuotesQuoteWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-quotes-quote: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-quotes-quote: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7496,7 +7496,7 @@ func (ic *InterfaceClient) dispatchGetQuotesQuoteComputedUpfrontLineItemsWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-quotes-quote-computed-upfront-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-quotes-quote-computed-upfront-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7534,7 +7534,7 @@ func (ic *InterfaceClient) dispatchGetQuotesQuoteLineItemsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-quotes-quote-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-quotes-quote-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7572,7 +7572,7 @@ func (ic *InterfaceClient) dispatchGetQuotesQuotePdfWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-quotes-quote-pdf: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-quotes-quote-pdf: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	var respContentType string
@@ -7608,7 +7608,7 @@ func (ic *InterfaceClient) dispatchGetRadarEarlyFraudWarningsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-early-fraud-warnings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-early-fraud-warnings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7646,7 +7646,7 @@ func (ic *InterfaceClient) dispatchGetRadarEarlyFraudWarningsEarlyFraudWarningWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-early-fraud-warnings-early-fraud-warning: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-early-fraud-warnings-early-fraud-warning: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7677,7 +7677,7 @@ func (ic *InterfaceClient) dispatchGetRadarValueListItemsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-value-list-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-value-list-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7715,7 +7715,7 @@ func (ic *InterfaceClient) dispatchGetRadarValueListItemsItemWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-value-list-items-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-value-list-items-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7746,7 +7746,7 @@ func (ic *InterfaceClient) dispatchGetRadarValueListsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-value-lists: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-value-lists: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7784,7 +7784,7 @@ func (ic *InterfaceClient) dispatchGetRadarValueListsValueListWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-radar-value-lists-value-list: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-radar-value-lists-value-list: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7815,7 +7815,7 @@ func (ic *InterfaceClient) dispatchGetRefundsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7853,7 +7853,7 @@ func (ic *InterfaceClient) dispatchGetRefundsRefundWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-refunds-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-refunds-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7884,7 +7884,7 @@ func (ic *InterfaceClient) dispatchGetReportingReportRunsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reporting-report-runs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reporting-report-runs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7922,7 +7922,7 @@ func (ic *InterfaceClient) dispatchGetReportingReportRunsReportRunWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reporting-report-runs-report-run: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reporting-report-runs-report-run: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7953,7 +7953,7 @@ func (ic *InterfaceClient) dispatchGetReportingReportTypesWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reporting-report-types: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reporting-report-types: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -7991,7 +7991,7 @@ func (ic *InterfaceClient) dispatchGetReportingReportTypesReportTypeWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reporting-report-types-report-type: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reporting-report-types-report-type: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8022,7 +8022,7 @@ func (ic *InterfaceClient) dispatchGetReviewsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reviews: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reviews: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8060,7 +8060,7 @@ func (ic *InterfaceClient) dispatchGetReviewsReviewWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-reviews-review: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-reviews-review: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8091,7 +8091,7 @@ func (ic *InterfaceClient) dispatchGetSetupAttemptsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-setup-attempts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-setup-attempts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8122,7 +8122,7 @@ func (ic *InterfaceClient) dispatchGetSetupIntentsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-setup-intents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-setup-intents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8160,7 +8160,7 @@ func (ic *InterfaceClient) dispatchGetSetupIntentsIntentWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-setup-intents-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-setup-intents-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8191,7 +8191,7 @@ func (ic *InterfaceClient) dispatchGetShippingRatesWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-shipping-rates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-shipping-rates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8229,7 +8229,7 @@ func (ic *InterfaceClient) dispatchGetShippingRatesShippingRateTokenWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-shipping-rates-shipping-rate-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-shipping-rates-shipping-rate-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8260,7 +8260,7 @@ func (ic *InterfaceClient) dispatchGetSigmaScheduledQueryRunsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sigma-scheduled-query-runs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sigma-scheduled-query-runs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8298,7 +8298,7 @@ func (ic *InterfaceClient) dispatchGetSigmaScheduledQueryRunsScheduledQueryRunWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sigma-scheduled-query-runs-scheduled-query-run: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sigma-scheduled-query-runs-scheduled-query-run: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8336,7 +8336,7 @@ func (ic *InterfaceClient) dispatchGetSourcesSourceWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sources-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sources-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8375,7 +8375,7 @@ func (ic *InterfaceClient) dispatchGetSourcesSourceMandateNotificationsMandateNo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sources-source-mandate-notifications-mandate-notification: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sources-source-mandate-notifications-mandate-notification: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8413,7 +8413,7 @@ func (ic *InterfaceClient) dispatchGetSourcesSourceSourceTransactionsWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sources-source-source-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sources-source-source-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8452,7 +8452,7 @@ func (ic *InterfaceClient) dispatchGetSourcesSourceSourceTransactionsSourceTrans
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-sources-source-source-transactions-source-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-sources-source-source-transactions-source-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8483,7 +8483,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionItemsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscription-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscription-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8521,7 +8521,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionItemsItemWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscription-items-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscription-items-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8552,7 +8552,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionSchedulesWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscription-schedules: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscription-schedules: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8590,7 +8590,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionSchedulesScheduleWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscription-schedules-schedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscription-schedules-schedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8621,7 +8621,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscriptions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscriptions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8652,7 +8652,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionsSearchWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscriptions-search: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscriptions-search: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8690,7 +8690,7 @@ func (ic *InterfaceClient) dispatchGetSubscriptionsSubscriptionExposedIdWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8721,7 +8721,7 @@ func (ic *InterfaceClient) dispatchGetTaxAssociationsFindWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-associations-find: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-associations-find: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8759,7 +8759,7 @@ func (ic *InterfaceClient) dispatchGetTaxCalculationsCalculationWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-calculations-calculation: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-calculations-calculation: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8797,7 +8797,7 @@ func (ic *InterfaceClient) dispatchGetTaxCalculationsCalculationLineItemsWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-calculations-calculation-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-calculations-calculation-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8828,7 +8828,7 @@ func (ic *InterfaceClient) dispatchGetTaxCodesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-codes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-codes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8866,7 +8866,7 @@ func (ic *InterfaceClient) dispatchGetTaxCodesIdWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-codes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-codes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8897,7 +8897,7 @@ func (ic *InterfaceClient) dispatchGetTaxIdsWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-ids: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-ids: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8935,7 +8935,7 @@ func (ic *InterfaceClient) dispatchGetTaxIdsIdWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-ids-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-ids-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -8966,7 +8966,7 @@ func (ic *InterfaceClient) dispatchGetTaxLocationsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9004,7 +9004,7 @@ func (ic *InterfaceClient) dispatchGetTaxLocationsLocationWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-locations-location: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-locations-location: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9035,7 +9035,7 @@ func (ic *InterfaceClient) dispatchGetTaxRatesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-rates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-rates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9073,7 +9073,7 @@ func (ic *InterfaceClient) dispatchGetTaxRatesTaxRateWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-rates-tax-rate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-rates-tax-rate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9104,7 +9104,7 @@ func (ic *InterfaceClient) dispatchGetTaxRegistrationsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-registrations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-registrations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9142,7 +9142,7 @@ func (ic *InterfaceClient) dispatchGetTaxRegistrationsIdWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-registrations-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-registrations-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9173,7 +9173,7 @@ func (ic *InterfaceClient) dispatchGetTaxSettingsWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9211,7 +9211,7 @@ func (ic *InterfaceClient) dispatchGetTaxTransactionsTransactionWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9249,7 +9249,7 @@ func (ic *InterfaceClient) dispatchGetTaxTransactionsTransactionLineItemsWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tax-transactions-transaction-line-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tax-transactions-transaction-line-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9280,7 +9280,7 @@ func (ic *InterfaceClient) dispatchGetTerminalConfigurationsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9318,7 +9318,7 @@ func (ic *InterfaceClient) dispatchGetTerminalConfigurationsConfigurationWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9349,7 +9349,7 @@ func (ic *InterfaceClient) dispatchGetTerminalLocationsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9387,7 +9387,7 @@ func (ic *InterfaceClient) dispatchGetTerminalLocationsLocationWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-locations-location: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-locations-location: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9418,7 +9418,7 @@ func (ic *InterfaceClient) dispatchGetTerminalReadersWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-readers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-readers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9456,7 +9456,7 @@ func (ic *InterfaceClient) dispatchGetTerminalReadersReaderWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-terminal-readers-reader: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-terminal-readers-reader: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9487,7 +9487,7 @@ func (ic *InterfaceClient) dispatchGetTestHelpersTestClocksWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-test-helpers-test-clocks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-test-helpers-test-clocks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9525,7 +9525,7 @@ func (ic *InterfaceClient) dispatchGetTestHelpersTestClocksTestClockWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-test-helpers-test-clocks-test-clock: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-test-helpers-test-clocks-test-clock: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9556,7 +9556,7 @@ func (ic *InterfaceClient) dispatchGetThreeDSecureAuthenticationsWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-three-d-secure-authentications: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-three-d-secure-authentications: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9594,7 +9594,7 @@ func (ic *InterfaceClient) dispatchGetThreeDSecureAuthenticationsAuthenticationW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-three-d-secure-authentications-authentication: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-three-d-secure-authentications-authentication: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9632,7 +9632,7 @@ func (ic *InterfaceClient) dispatchGetTokensTokenWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-tokens-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-tokens-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9663,7 +9663,7 @@ func (ic *InterfaceClient) dispatchGetTopupsWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-topups: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-topups: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9701,7 +9701,7 @@ func (ic *InterfaceClient) dispatchGetTopupsTopupWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-topups-topup: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-topups-topup: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9732,7 +9732,7 @@ func (ic *InterfaceClient) dispatchGetTransfersWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9770,7 +9770,7 @@ func (ic *InterfaceClient) dispatchGetTransfersIdReversalsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-transfers-id-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-transfers-id-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9808,7 +9808,7 @@ func (ic *InterfaceClient) dispatchGetTransfersTransferWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-transfers-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-transfers-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9847,7 +9847,7 @@ func (ic *InterfaceClient) dispatchGetTransfersTransferReversalsIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-transfers-transfer-reversals-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-transfers-transfer-reversals-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9878,7 +9878,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryCreditReversalsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-credit-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-credit-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9916,7 +9916,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryCreditReversalsCreditReversalWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-credit-reversals-credit-reversal: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-credit-reversals-credit-reversal: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9947,7 +9947,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryDebitReversalsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-debit-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-debit-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -9985,7 +9985,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryDebitReversalsDebitReversalWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-debit-reversals-debit-reversal: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-debit-reversals-debit-reversal: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10016,7 +10016,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryFinancialAccountsWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10054,7 +10054,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryFinancialAccountsFinancialAccountW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts-financial-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts-financial-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10092,7 +10092,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryFinancialAccountsFinancialAccountF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts-financial-account-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-financial-accounts-financial-account-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10123,7 +10123,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryInboundTransfersWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-inbound-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-inbound-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10161,7 +10161,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryInboundTransfersIdWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-inbound-transfers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-inbound-transfers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10192,7 +10192,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryOutboundPaymentsWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-outbound-payments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-outbound-payments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10230,7 +10230,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryOutboundPaymentsIdWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-outbound-payments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-outbound-payments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10261,7 +10261,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryOutboundTransfersWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-outbound-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-outbound-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10299,7 +10299,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryOutboundTransfersOutboundTransferW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-outbound-transfers-outbound-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-outbound-transfers-outbound-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10330,7 +10330,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryReceivedCreditsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-received-credits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-received-credits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10368,7 +10368,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryReceivedCreditsIdWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-received-credits-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-received-credits-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10399,7 +10399,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryReceivedDebitsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-received-debits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-received-debits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10437,7 +10437,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryReceivedDebitsIdWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-received-debits-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-received-debits-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10468,7 +10468,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryTransactionEntriesWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-transaction-entries: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-transaction-entries: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10506,7 +10506,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryTransactionEntriesIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-transaction-entries-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-transaction-entries-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10537,7 +10537,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryTransactionsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10575,7 +10575,7 @@ func (ic *InterfaceClient) dispatchGetTreasuryTransactionsIdWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-treasury-transactions-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-treasury-transactions-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10606,7 +10606,7 @@ func (ic *InterfaceClient) dispatchGetWebhookEndpointsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-webhook-endpoints: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-webhook-endpoints: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10644,7 +10644,7 @@ func (ic *InterfaceClient) dispatchGetWebhookEndpointsWebhookEndpointWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.get-webhook-endpoints-webhook-endpoint: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.get-webhook-endpoints-webhook-endpoint: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10668,7 +10668,7 @@ func (ic *InterfaceClient) dispatchPostAccountLinksWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-account-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-account-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10692,7 +10692,7 @@ func (ic *InterfaceClient) dispatchPostAccountSessionsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-account-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-account-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10716,7 +10716,7 @@ func (ic *InterfaceClient) dispatchPostAccountsWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10747,7 +10747,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10778,7 +10778,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountBankAccountsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-bank-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-bank-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10810,7 +10810,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountBankAccountsIdWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10842,7 +10842,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountCapabilitiesCapabilityWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-capabilities-capability: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-capabilities-capability: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10873,7 +10873,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountExternalAccountsWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-external-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-external-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10905,7 +10905,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountExternalAccountsIdWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-external-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-external-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10936,7 +10936,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountLoginLinksWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-login-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-login-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10967,7 +10967,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountPeopleWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-people: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-people: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -10999,7 +10999,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountPeoplePersonWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-people-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-people-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11030,7 +11030,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountPersonsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-persons: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-persons: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11062,7 +11062,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountPersonsPersonWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-persons-person: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-persons-person: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11093,7 +11093,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountRejectWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-reject: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-reject: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11124,7 +11124,7 @@ func (ic *InterfaceClient) dispatchPostAccountsAccountUnrejectWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-accounts-account-unreject: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-accounts-account-unreject: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11148,7 +11148,7 @@ func (ic *InterfaceClient) dispatchPostApplePayDomainsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apple-pay-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apple-pay-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11180,7 +11180,7 @@ func (ic *InterfaceClient) dispatchPostApplicationFeesFeeRefundsIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-application-fees-fee-refunds-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-application-fees-fee-refunds-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11211,7 +11211,7 @@ func (ic *InterfaceClient) dispatchPostApplicationFeesIdRefundWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-application-fees-id-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-application-fees-id-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11242,7 +11242,7 @@ func (ic *InterfaceClient) dispatchPostApplicationFeesIdRefundsWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-application-fees-id-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-application-fees-id-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11266,7 +11266,7 @@ func (ic *InterfaceClient) dispatchPostAppsInstallsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apps-installs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apps-installs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11297,7 +11297,7 @@ func (ic *InterfaceClient) dispatchPostAppsInstallsIdWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apps-installs-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apps-installs-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11328,7 +11328,7 @@ func (ic *InterfaceClient) dispatchPostAppsInstallsIdUninstallWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apps-installs-id-uninstall: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apps-installs-id-uninstall: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11352,7 +11352,7 @@ func (ic *InterfaceClient) dispatchPostAppsSecretsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apps-secrets: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apps-secrets: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11376,7 +11376,7 @@ func (ic *InterfaceClient) dispatchPostAppsSecretsDeleteWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-apps-secrets-delete: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-apps-secrets-delete: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11400,7 +11400,7 @@ func (ic *InterfaceClient) dispatchPostBalanceSettingsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-balance-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-balance-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11424,7 +11424,7 @@ func (ic *InterfaceClient) dispatchPostBillingAlertsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-alerts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-alerts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11455,7 +11455,7 @@ func (ic *InterfaceClient) dispatchPostBillingAlertsIdActivateWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-alerts-id-activate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-alerts-id-activate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11486,7 +11486,7 @@ func (ic *InterfaceClient) dispatchPostBillingAlertsIdArchiveWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-alerts-id-archive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-alerts-id-archive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11517,7 +11517,7 @@ func (ic *InterfaceClient) dispatchPostBillingAlertsIdDeactivateWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-alerts-id-deactivate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-alerts-id-deactivate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11541,7 +11541,7 @@ func (ic *InterfaceClient) dispatchPostBillingCreditGrantsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-credit-grants: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-credit-grants: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11572,7 +11572,7 @@ func (ic *InterfaceClient) dispatchPostBillingCreditGrantsIdWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11603,7 +11603,7 @@ func (ic *InterfaceClient) dispatchPostBillingCreditGrantsIdExpireWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id-expire: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id-expire: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11634,7 +11634,7 @@ func (ic *InterfaceClient) dispatchPostBillingCreditGrantsIdVoidWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id-void: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-credit-grants-id-void: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11658,7 +11658,7 @@ func (ic *InterfaceClient) dispatchPostBillingFeedbackOptionsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-feedback-options: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-feedback-options: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11689,7 +11689,7 @@ func (ic *InterfaceClient) dispatchPostBillingFeedbackOptionsIdWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-feedback-options-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-feedback-options-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11720,7 +11720,7 @@ func (ic *InterfaceClient) dispatchPostBillingFeedbackOptionsIdDeactivateWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-feedback-options-id-deactivate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-feedback-options-id-deactivate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11744,7 +11744,7 @@ func (ic *InterfaceClient) dispatchPostBillingMeterEventAdjustmentsWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meter-event-adjustments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meter-event-adjustments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11768,7 +11768,7 @@ func (ic *InterfaceClient) dispatchPostBillingMeterEventsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meter-events: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meter-events: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11792,7 +11792,7 @@ func (ic *InterfaceClient) dispatchPostBillingMetersWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meters: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meters: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11823,7 +11823,7 @@ func (ic *InterfaceClient) dispatchPostBillingMetersIdWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meters-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meters-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11854,7 +11854,7 @@ func (ic *InterfaceClient) dispatchPostBillingMetersIdDeactivateWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meters-id-deactivate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meters-id-deactivate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11885,7 +11885,7 @@ func (ic *InterfaceClient) dispatchPostBillingMetersIdReactivateWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-meters-id-reactivate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-meters-id-reactivate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11909,7 +11909,7 @@ func (ic *InterfaceClient) dispatchPostBillingPortalConfigurationsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-portal-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-portal-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11940,7 +11940,7 @@ func (ic *InterfaceClient) dispatchPostBillingPortalConfigurationsConfigurationW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-portal-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-portal-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11964,7 +11964,7 @@ func (ic *InterfaceClient) dispatchPostBillingPortalSessionsWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-billing-portal-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-billing-portal-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -11988,7 +11988,7 @@ func (ic *InterfaceClient) dispatchPostChargesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12019,7 +12019,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12050,7 +12050,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeCaptureWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-capture: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-capture: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12081,7 +12081,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeDisputeWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12112,7 +12112,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeDisputeCloseWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-dispute-close: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-dispute-close: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12143,7 +12143,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeRefundWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12174,7 +12174,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeRefundsWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12206,7 +12206,7 @@ func (ic *InterfaceClient) dispatchPostChargesChargeRefundsRefundWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-charges-charge-refunds-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-charges-charge-refunds-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12230,7 +12230,7 @@ func (ic *InterfaceClient) dispatchPostCheckoutSessionsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-checkout-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-checkout-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12261,7 +12261,7 @@ func (ic *InterfaceClient) dispatchPostCheckoutSessionsSessionWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-checkout-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-checkout-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12292,7 +12292,7 @@ func (ic *InterfaceClient) dispatchPostCheckoutSessionsSessionExpireWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-checkout-sessions-session-expire: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-checkout-sessions-session-expire: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12316,7 +12316,7 @@ func (ic *InterfaceClient) dispatchPostClimateOrdersWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-climate-orders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-climate-orders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12347,7 +12347,7 @@ func (ic *InterfaceClient) dispatchPostClimateOrdersOrderWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-climate-orders-order: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-climate-orders-order: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12378,7 +12378,7 @@ func (ic *InterfaceClient) dispatchPostClimateOrdersOrderCancelWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-climate-orders-order-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-climate-orders-order-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12402,7 +12402,7 @@ func (ic *InterfaceClient) dispatchPostCouponsWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-coupons: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-coupons: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12433,7 +12433,7 @@ func (ic *InterfaceClient) dispatchPostCouponsCouponWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-coupons-coupon: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-coupons-coupon: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12457,7 +12457,7 @@ func (ic *InterfaceClient) dispatchPostCreditNotesWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-credit-notes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-credit-notes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12488,7 +12488,7 @@ func (ic *InterfaceClient) dispatchPostCreditNotesIdWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-credit-notes-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-credit-notes-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12519,7 +12519,7 @@ func (ic *InterfaceClient) dispatchPostCreditNotesIdVoidWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-credit-notes-id-void: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-credit-notes-id-void: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12543,7 +12543,7 @@ func (ic *InterfaceClient) dispatchPostCustomerSessionsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customer-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customer-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12567,7 +12567,7 @@ func (ic *InterfaceClient) dispatchPostCustomersWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12598,7 +12598,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12629,7 +12629,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerBalanceTransactionsWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-balance-transactions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-balance-transactions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12661,7 +12661,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerBalanceTransactionsTrans
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-balance-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-balance-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12692,7 +12692,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerBankAccountsWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12724,7 +12724,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerBankAccountsIdWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12756,7 +12756,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerBankAccountsIdVerifyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts-id-verify: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-bank-accounts-id-verify: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12787,7 +12787,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerCardsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-cards: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-cards: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12819,7 +12819,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerCardsIdWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-cards-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-cards-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12850,7 +12850,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerCashBalanceWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-cash-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-cash-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12881,7 +12881,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerFundingInstructionsWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-funding-instructions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-funding-instructions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12912,7 +12912,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerSourcesWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-sources: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-sources: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12944,7 +12944,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerSourcesIdWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-sources-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-sources-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -12976,7 +12976,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerSourcesIdVerifyWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-sources-id-verify: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-sources-id-verify: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13007,7 +13007,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerSubscriptionsWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-subscriptions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-subscriptions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13039,7 +13039,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerSubscriptionsSubscriptio
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13070,7 +13070,7 @@ func (ic *InterfaceClient) dispatchPostCustomersCustomerTaxIdsWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-customers-customer-tax-ids: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-customers-customer-tax-ids: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13101,7 +13101,7 @@ func (ic *InterfaceClient) dispatchPostDisputesDisputeWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-disputes-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-disputes-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13132,7 +13132,7 @@ func (ic *InterfaceClient) dispatchPostDisputesDisputeCloseWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-disputes-dispute-close: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-disputes-dispute-close: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13156,7 +13156,7 @@ func (ic *InterfaceClient) dispatchPostEntitlementsFeaturesWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-entitlements-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-entitlements-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13187,7 +13187,7 @@ func (ic *InterfaceClient) dispatchPostEntitlementsFeaturesIdWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-entitlements-features-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-entitlements-features-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13211,7 +13211,7 @@ func (ic *InterfaceClient) dispatchPostEphemeralKeysWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-ephemeral-keys: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-ephemeral-keys: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13242,7 +13242,7 @@ func (ic *InterfaceClient) dispatchPostExternalAccountsIdWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-external-accounts-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-external-accounts-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13266,7 +13266,7 @@ func (ic *InterfaceClient) dispatchPostFileLinksWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-file-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-file-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13297,7 +13297,7 @@ func (ic *InterfaceClient) dispatchPostFileLinksLinkWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-file-links-link: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-file-links-link: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13338,7 +13338,7 @@ func (ic *InterfaceClient) dispatchPostFilesWithBodyWithResponse(ctx context.Con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-files: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-files: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13369,7 +13369,7 @@ func (ic *InterfaceClient) dispatchPostFinancialConnectionsAccountsAccountDiscon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-disconnect: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-disconnect: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13400,7 +13400,7 @@ func (ic *InterfaceClient) dispatchPostFinancialConnectionsAccountsAccountRefres
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-refresh: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-refresh: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13431,7 +13431,7 @@ func (ic *InterfaceClient) dispatchPostFinancialConnectionsAccountsAccountSubscr
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-subscribe: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-subscribe: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13462,7 +13462,7 @@ func (ic *InterfaceClient) dispatchPostFinancialConnectionsAccountsAccountUnsubs
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-unsubscribe: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-financial-connections-accounts-account-unsubscribe: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13486,7 +13486,7 @@ func (ic *InterfaceClient) dispatchPostFinancialConnectionsSessionsWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-financial-connections-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-financial-connections-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13510,7 +13510,7 @@ func (ic *InterfaceClient) dispatchPostForwardingRequestsWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-forwarding-requests: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-forwarding-requests: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13534,7 +13534,7 @@ func (ic *InterfaceClient) dispatchPostIdentityVerificationSessionsWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-identity-verification-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-identity-verification-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13565,7 +13565,7 @@ func (ic *InterfaceClient) dispatchPostIdentityVerificationSessionsSessionWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13596,7 +13596,7 @@ func (ic *InterfaceClient) dispatchPostIdentityVerificationSessionsSessionCancel
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13627,7 +13627,7 @@ func (ic *InterfaceClient) dispatchPostIdentityVerificationSessionsSessionRedact
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session-redact: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-identity-verification-sessions-session-redact: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13658,7 +13658,7 @@ func (ic *InterfaceClient) dispatchPostInvoiceRenderingTemplatesTemplateArchiveW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoice-rendering-templates-template-archive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoice-rendering-templates-template-archive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13689,7 +13689,7 @@ func (ic *InterfaceClient) dispatchPostInvoiceRenderingTemplatesTemplateUnarchiv
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoice-rendering-templates-template-unarchive: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoice-rendering-templates-template-unarchive: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13713,7 +13713,7 @@ func (ic *InterfaceClient) dispatchPostInvoiceitemsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoiceitems: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoiceitems: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13744,7 +13744,7 @@ func (ic *InterfaceClient) dispatchPostInvoiceitemsInvoiceitemWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoiceitems-invoiceitem: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoiceitems-invoiceitem: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13768,7 +13768,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13792,7 +13792,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesCreatePreviewWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-create-preview: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-create-preview: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13823,7 +13823,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13854,7 +13854,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceAddLinesWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-add-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-add-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13885,7 +13885,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceAttachPaymentWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-attach-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-attach-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13916,7 +13916,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceFinalizeWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-finalize: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-finalize: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13948,7 +13948,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceLinesLineItemIdWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-lines-line-item-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-lines-line-item-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -13979,7 +13979,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceMarkUncollectibleWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-mark-uncollectible: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-mark-uncollectible: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14010,7 +14010,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoicePayWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-pay: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-pay: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14041,7 +14041,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceRemoveLinesWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-remove-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-remove-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14072,7 +14072,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceSendWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-send: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-send: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14103,7 +14103,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceUpdateLinesWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-update-lines: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-update-lines: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14134,7 +14134,7 @@ func (ic *InterfaceClient) dispatchPostInvoicesInvoiceVoidWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-invoices-invoice-void: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-invoices-invoice-void: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14165,7 +14165,7 @@ func (ic *InterfaceClient) dispatchPostIssuingAuthorizationsAuthorizationWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14196,7 +14196,7 @@ func (ic *InterfaceClient) dispatchPostIssuingAuthorizationsAuthorizationApprove
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization-approve: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization-approve: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14227,7 +14227,7 @@ func (ic *InterfaceClient) dispatchPostIssuingAuthorizationsAuthorizationDecline
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization-decline: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-authorizations-authorization-decline: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14251,7 +14251,7 @@ func (ic *InterfaceClient) dispatchPostIssuingCardholdersWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-cardholders: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-cardholders: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14282,7 +14282,7 @@ func (ic *InterfaceClient) dispatchPostIssuingCardholdersCardholderWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-cardholders-cardholder: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-cardholders-cardholder: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14306,7 +14306,7 @@ func (ic *InterfaceClient) dispatchPostIssuingCardsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-cards: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-cards: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14337,7 +14337,7 @@ func (ic *InterfaceClient) dispatchPostIssuingCardsCardWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-cards-card: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-cards-card: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14361,7 +14361,7 @@ func (ic *InterfaceClient) dispatchPostIssuingDisputesWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-disputes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-disputes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14392,7 +14392,7 @@ func (ic *InterfaceClient) dispatchPostIssuingDisputesDisputeWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-disputes-dispute: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-disputes-dispute: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14423,7 +14423,7 @@ func (ic *InterfaceClient) dispatchPostIssuingDisputesDisputeSubmitWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-disputes-dispute-submit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-disputes-dispute-submit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14447,7 +14447,7 @@ func (ic *InterfaceClient) dispatchPostIssuingPersonalizationDesignsWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-personalization-designs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-personalization-designs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14478,7 +14478,7 @@ func (ic *InterfaceClient) dispatchPostIssuingPersonalizationDesignsPersonalizat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-personalization-designs-personalization-design: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-personalization-designs-personalization-design: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14509,7 +14509,7 @@ func (ic *InterfaceClient) dispatchPostIssuingSettlementsSettlementWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-settlements-settlement: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-settlements-settlement: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14540,7 +14540,7 @@ func (ic *InterfaceClient) dispatchPostIssuingTokensTokenWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-tokens-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-tokens-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14571,7 +14571,7 @@ func (ic *InterfaceClient) dispatchPostIssuingTransactionsTransactionWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-issuing-transactions-transaction: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-issuing-transactions-transaction: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14595,7 +14595,7 @@ func (ic *InterfaceClient) dispatchPostLinkAccountSessionsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-link-account-sessions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-link-account-sessions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14626,7 +14626,7 @@ func (ic *InterfaceClient) dispatchPostLinkedAccountsAccountDisconnectWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-linked-accounts-account-disconnect: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-linked-accounts-account-disconnect: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14657,7 +14657,7 @@ func (ic *InterfaceClient) dispatchPostLinkedAccountsAccountRefreshWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-linked-accounts-account-refresh: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-linked-accounts-account-refresh: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14681,7 +14681,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14712,7 +14712,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14743,7 +14743,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentApplyCustomerBalanceW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-apply-customer-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-apply-customer-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14774,7 +14774,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentCancelWithFormdataBod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14805,7 +14805,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentCaptureWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-capture: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-capture: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14836,7 +14836,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentConfirmWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-confirm: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-confirm: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14867,7 +14867,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentIncrementAuthorizatio
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-increment-authorization: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-increment-authorization: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14898,7 +14898,7 @@ func (ic *InterfaceClient) dispatchPostPaymentIntentsIntentVerifyMicrodepositsWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-intents-intent-verify-microdeposits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-intents-intent-verify-microdeposits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14922,7 +14922,7 @@ func (ic *InterfaceClient) dispatchPostPaymentLinksWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14953,7 +14953,7 @@ func (ic *InterfaceClient) dispatchPostPaymentLinksPaymentLinkWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-links-payment-link: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-links-payment-link: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -14977,7 +14977,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodConfigurationsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-method-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-method-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15008,7 +15008,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodConfigurationsConfigurationW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-method-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-method-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15032,7 +15032,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodDomainsWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-method-domains: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-method-domains: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15063,7 +15063,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodDomainsPaymentMethodDomainWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-method-domains-payment-method-domain: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-method-domains-payment-method-domain: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15094,7 +15094,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodDomainsPaymentMethodDomainVa
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-method-domains-payment-method-domain-validate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-method-domains-payment-method-domain-validate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15118,7 +15118,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodsWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-methods: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-methods: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15149,7 +15149,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodsPaymentMethodWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15180,7 +15180,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodsPaymentMethodAttachWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method-attach: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method-attach: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15211,7 +15211,7 @@ func (ic *InterfaceClient) dispatchPostPaymentMethodsPaymentMethodDetachWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method-detach: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-methods-payment-method-detach: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15242,7 +15242,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportPaymentAttemptWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15273,7 +15273,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportPaymentAttemptCance
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-canceled: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-canceled: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15304,7 +15304,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportPaymentAttemptFaile
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-failed: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-failed: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15335,7 +15335,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportPaymentAttemptGuara
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-guaranteed: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-guaranteed: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15366,7 +15366,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportPaymentAttemptInfor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-informational: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-payment-attempt-informational: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15397,7 +15397,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsIdReportRefundWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-id-report-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-id-report-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15421,7 +15421,7 @@ func (ic *InterfaceClient) dispatchPostPaymentRecordsReportPaymentWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payment-records-report-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payment-records-report-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15445,7 +15445,7 @@ func (ic *InterfaceClient) dispatchPostPayoutsWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payouts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payouts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15476,7 +15476,7 @@ func (ic *InterfaceClient) dispatchPostPayoutsPayoutWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payouts-payout: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payouts-payout: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15507,7 +15507,7 @@ func (ic *InterfaceClient) dispatchPostPayoutsPayoutCancelWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payouts-payout-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payouts-payout-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15538,7 +15538,7 @@ func (ic *InterfaceClient) dispatchPostPayoutsPayoutReverseWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-payouts-payout-reverse: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-payouts-payout-reverse: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15562,7 +15562,7 @@ func (ic *InterfaceClient) dispatchPostPlansWithFormdataBodyWithResponse(ctx con
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-plans: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-plans: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15593,7 +15593,7 @@ func (ic *InterfaceClient) dispatchPostPlansPlanWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-plans-plan: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-plans-plan: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15617,7 +15617,7 @@ func (ic *InterfaceClient) dispatchPostPricesWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-prices: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-prices: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15648,7 +15648,7 @@ func (ic *InterfaceClient) dispatchPostPricesPriceWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-prices-price: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-prices-price: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15672,7 +15672,7 @@ func (ic *InterfaceClient) dispatchPostProductCatalogTrialOffersWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-product-catalog-trial-offers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-product-catalog-trial-offers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15703,7 +15703,7 @@ func (ic *InterfaceClient) dispatchPostProductCatalogTrialOffersIdWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-product-catalog-trial-offers-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-product-catalog-trial-offers-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15727,7 +15727,7 @@ func (ic *InterfaceClient) dispatchPostProductsWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-products: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-products: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15758,7 +15758,7 @@ func (ic *InterfaceClient) dispatchPostProductsIdWithFormdataBodyWithResponse(ct
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-products-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-products-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15789,7 +15789,7 @@ func (ic *InterfaceClient) dispatchPostProductsProductFeaturesWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-products-product-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-products-product-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15813,7 +15813,7 @@ func (ic *InterfaceClient) dispatchPostPromotionCodesWithFormdataBodyWithRespons
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-promotion-codes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-promotion-codes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15844,7 +15844,7 @@ func (ic *InterfaceClient) dispatchPostPromotionCodesPromotionCodeWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-promotion-codes-promotion-code: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-promotion-codes-promotion-code: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15868,7 +15868,7 @@ func (ic *InterfaceClient) dispatchPostQuotesWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-quotes: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-quotes: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15899,7 +15899,7 @@ func (ic *InterfaceClient) dispatchPostQuotesQuoteWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-quotes-quote: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-quotes-quote: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15930,7 +15930,7 @@ func (ic *InterfaceClient) dispatchPostQuotesQuoteAcceptWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-quotes-quote-accept: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-quotes-quote-accept: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15961,7 +15961,7 @@ func (ic *InterfaceClient) dispatchPostQuotesQuoteCancelWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-quotes-quote-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-quotes-quote-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -15992,7 +15992,7 @@ func (ic *InterfaceClient) dispatchPostQuotesQuoteFinalizeWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-quotes-quote-finalize: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-quotes-quote-finalize: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16016,7 +16016,7 @@ func (ic *InterfaceClient) dispatchPostRadarPaymentEvaluationsWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-radar-payment-evaluations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-radar-payment-evaluations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16040,7 +16040,7 @@ func (ic *InterfaceClient) dispatchPostRadarValueListItemsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-radar-value-list-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-radar-value-list-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16064,7 +16064,7 @@ func (ic *InterfaceClient) dispatchPostRadarValueListsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-radar-value-lists: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-radar-value-lists: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16095,7 +16095,7 @@ func (ic *InterfaceClient) dispatchPostRadarValueListsValueListWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-radar-value-lists-value-list: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-radar-value-lists-value-list: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16119,7 +16119,7 @@ func (ic *InterfaceClient) dispatchPostRefundsWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16150,7 +16150,7 @@ func (ic *InterfaceClient) dispatchPostRefundsRefundWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-refunds-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-refunds-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16181,7 +16181,7 @@ func (ic *InterfaceClient) dispatchPostRefundsRefundCancelWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-refunds-refund-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-refunds-refund-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16205,7 +16205,7 @@ func (ic *InterfaceClient) dispatchPostReportingReportRunsWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-reporting-report-runs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-reporting-report-runs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16236,7 +16236,7 @@ func (ic *InterfaceClient) dispatchPostReviewsReviewApproveWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-reviews-review-approve: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-reviews-review-approve: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16260,7 +16260,7 @@ func (ic *InterfaceClient) dispatchPostSetupIntentsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-setup-intents: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-setup-intents: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16291,7 +16291,7 @@ func (ic *InterfaceClient) dispatchPostSetupIntentsIntentWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-setup-intents-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-setup-intents-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16322,7 +16322,7 @@ func (ic *InterfaceClient) dispatchPostSetupIntentsIntentCancelWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-setup-intents-intent-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-setup-intents-intent-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16353,7 +16353,7 @@ func (ic *InterfaceClient) dispatchPostSetupIntentsIntentConfirmWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-setup-intents-intent-confirm: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-setup-intents-intent-confirm: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16384,7 +16384,7 @@ func (ic *InterfaceClient) dispatchPostSetupIntentsIntentVerifyMicrodepositsWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-setup-intents-intent-verify-microdeposits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-setup-intents-intent-verify-microdeposits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16408,7 +16408,7 @@ func (ic *InterfaceClient) dispatchPostShippingRatesWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-shipping-rates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-shipping-rates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16439,7 +16439,7 @@ func (ic *InterfaceClient) dispatchPostShippingRatesShippingRateTokenWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-shipping-rates-shipping-rate-token: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-shipping-rates-shipping-rate-token: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16470,7 +16470,7 @@ func (ic *InterfaceClient) dispatchPostSigmaSavedQueriesIdWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-sigma-saved-queries-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-sigma-saved-queries-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16494,7 +16494,7 @@ func (ic *InterfaceClient) dispatchPostSourcesWithFormdataBodyWithResponse(ctx c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-sources: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-sources: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16525,7 +16525,7 @@ func (ic *InterfaceClient) dispatchPostSourcesSourceWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-sources-source: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-sources-source: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16556,7 +16556,7 @@ func (ic *InterfaceClient) dispatchPostSourcesSourceVerifyWithFormdataBodyWithRe
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-sources-source-verify: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-sources-source-verify: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16580,7 +16580,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionItemsWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-items: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-items: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16611,7 +16611,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionItemsItemWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-items-item: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-items-item: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16635,7 +16635,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionSchedulesWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-schedules: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-schedules: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16666,7 +16666,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionSchedulesScheduleWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16697,7 +16697,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionSchedulesScheduleCancelWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16728,7 +16728,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionSchedulesScheduleReleaseWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule-release: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscription-schedules-schedule-release: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16752,7 +16752,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionsWithFormdataBodyWithResponse
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscriptions: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscriptions: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16783,7 +16783,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionsSubscriptionExposedIdWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-exposed-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-exposed-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16814,7 +16814,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionsSubscriptionMigrateWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-migrate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-migrate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16845,7 +16845,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionsSubscriptionPauseWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-pause: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-pause: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16876,7 +16876,7 @@ func (ic *InterfaceClient) dispatchPostSubscriptionsSubscriptionResumeWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-resume: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-subscriptions-subscription-resume: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16900,7 +16900,7 @@ func (ic *InterfaceClient) dispatchPostTaxCalculationsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-calculations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-calculations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16924,7 +16924,7 @@ func (ic *InterfaceClient) dispatchPostTaxIdsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-ids: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-ids: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16948,7 +16948,7 @@ func (ic *InterfaceClient) dispatchPostTaxLocationsWithFormdataBodyWithResponse(
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -16972,7 +16972,7 @@ func (ic *InterfaceClient) dispatchPostTaxRatesWithFormdataBodyWithResponse(ctx 
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-rates: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-rates: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17003,7 +17003,7 @@ func (ic *InterfaceClient) dispatchPostTaxRatesTaxRateWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-rates-tax-rate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-rates-tax-rate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17027,7 +17027,7 @@ func (ic *InterfaceClient) dispatchPostTaxRegistrationsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-registrations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-registrations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17058,7 +17058,7 @@ func (ic *InterfaceClient) dispatchPostTaxRegistrationsIdWithFormdataBodyWithRes
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-registrations-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-registrations-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17082,7 +17082,7 @@ func (ic *InterfaceClient) dispatchPostTaxSettingsWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-settings: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-settings: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17106,7 +17106,7 @@ func (ic *InterfaceClient) dispatchPostTaxTransactionsCreateFromCalculationWithF
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-transactions-create-from-calculation: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-transactions-create-from-calculation: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17130,7 +17130,7 @@ func (ic *InterfaceClient) dispatchPostTaxTransactionsCreateReversalWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tax-transactions-create-reversal: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tax-transactions-create-reversal: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17154,7 +17154,7 @@ func (ic *InterfaceClient) dispatchPostTerminalConfigurationsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-configurations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-configurations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17185,7 +17185,7 @@ func (ic *InterfaceClient) dispatchPostTerminalConfigurationsConfigurationWithFo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-configurations-configuration: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-configurations-configuration: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17209,7 +17209,7 @@ func (ic *InterfaceClient) dispatchPostTerminalConnectionTokensWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-connection-tokens: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-connection-tokens: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17233,7 +17233,7 @@ func (ic *InterfaceClient) dispatchPostTerminalLocationsWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-locations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-locations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17264,7 +17264,7 @@ func (ic *InterfaceClient) dispatchPostTerminalLocationsLocationWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-locations-location: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-locations-location: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17288,7 +17288,7 @@ func (ic *InterfaceClient) dispatchPostTerminalOnboardingLinksWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-onboarding-links: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-onboarding-links: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17312,7 +17312,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17343,7 +17343,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17374,7 +17374,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderCancelActionWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-cancel-action: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-cancel-action: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17405,7 +17405,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderCollectInputsWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-collect-inputs: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-collect-inputs: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17436,7 +17436,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderCollectPaymentMethod
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-collect-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-collect-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17467,7 +17467,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderConfirmPaymentIntent
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-confirm-payment-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-confirm-payment-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17498,7 +17498,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderProcessPaymentIntent
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-process-payment-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-process-payment-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17529,7 +17529,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderProcessSetupIntentWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-process-setup-intent: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-process-setup-intent: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17560,7 +17560,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderRefundPaymentWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-refund-payment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-refund-payment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17591,7 +17591,7 @@ func (ic *InterfaceClient) dispatchPostTerminalReadersReaderSetReaderDisplayWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-set-reader-display: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-readers-reader-set-reader-display: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17615,7 +17615,7 @@ func (ic *InterfaceClient) dispatchPostTerminalRefundsWithFormdataBodyWithRespon
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-terminal-refunds: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-terminal-refunds: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17639,7 +17639,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersConfirmationTokensWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-confirmation-tokens: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-confirmation-tokens: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17670,7 +17670,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersCustomersCustomerFundCashBalan
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-customers-customer-fund-cash-balance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-customers-customer-fund-cash-balance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17694,7 +17694,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17725,7 +17725,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-capture: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-capture: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17756,7 +17756,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-expire: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-expire: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17787,7 +17787,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-finalize-amount: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-finalize-amount: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17818,7 +17818,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-fraud-challenges-respond: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-fraud-challenges-respond: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17849,7 +17849,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-increment: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-increment: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17880,7 +17880,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingAuthorizationsAuthoriza
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-reverse: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-authorizations-authorization-reverse: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17911,7 +17911,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingCardsCardShippingDelive
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-deliver: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-deliver: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17942,7 +17942,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingCardsCardShippingFailWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-fail: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-fail: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -17973,7 +17973,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingCardsCardShippingReturn
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-return: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-return: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18004,7 +18004,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingCardsCardShippingShipWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-ship: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-ship: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18035,7 +18035,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingCardsCardShippingSubmit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-submit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-cards-card-shipping-submit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18066,7 +18066,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingPersonalizationDesignsP
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-activate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-activate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18097,7 +18097,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingPersonalizationDesignsP
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-deactivate: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-deactivate: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18128,7 +18128,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingPersonalizationDesignsP
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-reject: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-personalization-designs-personalization-design-reject: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18152,7 +18152,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingSettlementsWithFormdata
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-settlements: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-settlements: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18183,7 +18183,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingSettlementsSettlementCo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-settlements-settlement-complete: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-settlements-settlement-complete: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18207,7 +18207,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingTransactionsCreateForce
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-create-force-capture: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-create-force-capture: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18231,7 +18231,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingTransactionsCreateUnlin
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-create-unlinked-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-create-unlinked-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18262,7 +18262,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersIssuingTransactionsTransaction
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-transaction-refund: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-issuing-transactions-transaction-refund: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18293,7 +18293,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersRefundsRefundExpireWithFormdat
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-refunds-refund-expire: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-refunds-refund-expire: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18324,7 +18324,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTerminalReadersReaderPresentPa
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-present-payment-method: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-present-payment-method: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18355,7 +18355,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTerminalReadersReaderSucceedIn
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-succeed-input-collection: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-succeed-input-collection: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18386,7 +18386,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTerminalReadersReaderTimeoutIn
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-timeout-input-collection: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-terminal-readers-reader-timeout-input-collection: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18410,7 +18410,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTestClocksWithFormdataBodyWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-test-clocks: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-test-clocks: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18441,7 +18441,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTestClocksTestClockAdvanceWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-test-clocks-test-clock-advance: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-test-clocks-test-clock-advance: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18472,7 +18472,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryInboundTransfersIdFail
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-fail: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-fail: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18503,7 +18503,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryInboundTransfersIdRetu
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-return: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-return: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18534,7 +18534,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryInboundTransfersIdSucc
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-succeed: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-inbound-transfers-id-succeed: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18565,7 +18565,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundPaymentsIdWith
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18596,7 +18596,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundPaymentsIdFail
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-fail: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-fail: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18627,7 +18627,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundPaymentsIdPost
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-post: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-post: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18658,7 +18658,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundPaymentsIdRetu
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-return: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-payments-id-return: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18689,7 +18689,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundTransfersOutbo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18720,7 +18720,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundTransfersOutbo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-fail: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-fail: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18751,7 +18751,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundTransfersOutbo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-post: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-post: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18782,7 +18782,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryOutboundTransfersOutbo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-return: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-outbound-transfers-outbound-transfer-return: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18806,7 +18806,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryReceivedCreditsWithFor
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-received-credits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-received-credits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18830,7 +18830,7 @@ func (ic *InterfaceClient) dispatchPostTestHelpersTreasuryReceivedDebitsWithForm
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-received-debits: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-test-helpers-treasury-received-debits: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18854,7 +18854,7 @@ func (ic *InterfaceClient) dispatchPostThreeDSecureAuthenticationsWithFormdataBo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18885,7 +18885,7 @@ func (ic *InterfaceClient) dispatchPostThreeDSecureAuthenticationsAuthentication
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications-authentication-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications-authentication-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18916,7 +18916,7 @@ func (ic *InterfaceClient) dispatchPostThreeDSecureAuthenticationsAuthentication
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications-authentication-submit: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-three-d-secure-authentications-authentication-submit: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18940,7 +18940,7 @@ func (ic *InterfaceClient) dispatchPostTokensWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-tokens: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-tokens: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18964,7 +18964,7 @@ func (ic *InterfaceClient) dispatchPostTopupsWithFormdataBodyWithResponse(ctx co
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-topups: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-topups: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -18995,7 +18995,7 @@ func (ic *InterfaceClient) dispatchPostTopupsTopupWithFormdataBodyWithResponse(c
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-topups-topup: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-topups-topup: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19026,7 +19026,7 @@ func (ic *InterfaceClient) dispatchPostTopupsTopupCancelWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-topups-topup-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-topups-topup-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19050,7 +19050,7 @@ func (ic *InterfaceClient) dispatchPostTransfersWithFormdataBodyWithResponse(ctx
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19081,7 +19081,7 @@ func (ic *InterfaceClient) dispatchPostTransfersIdReversalsWithFormdataBodyWithR
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-transfers-id-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-transfers-id-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19112,7 +19112,7 @@ func (ic *InterfaceClient) dispatchPostTransfersTransferWithFormdataBodyWithResp
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-transfers-transfer: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-transfers-transfer: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19144,7 +19144,7 @@ func (ic *InterfaceClient) dispatchPostTransfersTransferReversalsIdWithFormdataB
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-transfers-transfer-reversals-id: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-transfers-transfer-reversals-id: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19168,7 +19168,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryCreditReversalsWithFormdataBodyWi
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-credit-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-credit-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19192,7 +19192,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryDebitReversalsWithFormdataBodyWit
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-debit-reversals: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-debit-reversals: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19216,7 +19216,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryFinancialAccountsWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19247,7 +19247,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryFinancialAccountsFinancialAccount
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19278,7 +19278,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryFinancialAccountsFinancialAccount
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account-close: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account-close: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19309,7 +19309,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryFinancialAccountsFinancialAccount
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account-features: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-financial-accounts-financial-account-features: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19333,7 +19333,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryInboundTransfersWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-inbound-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-inbound-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19364,7 +19364,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryInboundTransfersInboundTransferCa
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-inbound-transfers-inbound-transfer-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-inbound-transfers-inbound-transfer-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19388,7 +19388,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryOutboundPaymentsWithFormdataBodyW
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-outbound-payments: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-outbound-payments: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19419,7 +19419,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryOutboundPaymentsIdCancelWithFormd
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-outbound-payments-id-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-outbound-payments-id-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19443,7 +19443,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryOutboundTransfersWithFormdataBody
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-outbound-transfers: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-outbound-transfers: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19474,7 +19474,7 @@ func (ic *InterfaceClient) dispatchPostTreasuryOutboundTransfersOutboundTransfer
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-treasury-outbound-transfers-outbound-transfer-cancel: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-treasury-outbound-transfers-outbound-transfer-cancel: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19498,7 +19498,7 @@ func (ic *InterfaceClient) dispatchPostWebhookEndpointsWithFormdataBodyWithRespo
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-webhook-endpoints: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-webhook-endpoints: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil
@@ -19529,7 +19529,7 @@ func (ic *InterfaceClient) dispatchPostWebhookEndpointsWebhookEndpointWithFormda
 	}
 
 	if resp.HTTPResponse != nil && resp.HTTPResponse.StatusCode >= 400 {
-		return nil, fmt.Errorf("stripe.post-webhook-endpoints-webhook-endpoint: HTTP %d: %s", resp.HTTPResponse.StatusCode, string(resp.Body))
+		return nil, fmt.Errorf("stripe.post-webhook-endpoints-webhook-endpoint: %w", &connector.HTTPError{Status: resp.HTTPResponse.StatusCode, Body: string(resp.Body)})
 	}
 
 	return json.RawMessage(resp.Body), nil

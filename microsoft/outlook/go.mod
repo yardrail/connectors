@@ -4,7 +4,7 @@ go 1.27.1
 
 require (
 	github.com/oapi-codegen/runtime v1.7.0
-	github.com/yardrail/connectors/connector v0.0.0-20261120214859-5af901c4a7b8
+	github.com/yardrail/connectors/connector v0.0.0-20261218225619-e8c5dc761507
 )
 
 require (
