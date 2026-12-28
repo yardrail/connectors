@@ -40,6 +40,7 @@ func Register() connector.Registration {
 					{Name: "date", Type: "number", Required: false, Description: ""},
 					{Name: "duration", Type: "number", Required: false, Description: ""},
 					{Name: "organizer_email", Type: "string", Required: false, Description: ""},
+					{Name: "user", Type: "object", Required: false, Description: ""},
 					{Name: "participants", Type: "array", Required: false, Description: ""},
 					{Name: "summary", Type: "object", Required: false, Description: ""},
 				},

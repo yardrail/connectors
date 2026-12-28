@@ -54,6 +54,10 @@ query GetMeeting($id: String!) {
     date
     duration
     organizer_email
+    user {
+      email
+      name
+    }
     participants
     summary {
       keywords
