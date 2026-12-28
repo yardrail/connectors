@@ -365,7 +365,7 @@ func TestLoadFirefliesManifest(t *testing.T) {
 		outputs = append(outputs, out.Name)
 	}
 
-	wantOutputs := []string{"id", "title", "date", "duration", "organizer_email", "participants", "summary"}
+	wantOutputs := []string{"id", "title", "date", "duration", "organizer_email", "user", "participants", "summary"}
 	if !slices.Equal(outputs, wantOutputs) {
 		t.Errorf("outputs = %v, want %v", outputs, wantOutputs)
 	}
