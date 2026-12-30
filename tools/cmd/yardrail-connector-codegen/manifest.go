@@ -16,6 +16,7 @@ var (
 	errScalarsNotGraphQL        = errors.New("source.scalars is only valid on a graphql interface")
 	errInvalidScalarType        = errors.New("source.scalars type must be string, integer, number, boolean, object or array")
 	errDescriptionsNotGraphQL   = errors.New("source.descriptions is only valid on a graphql interface")
+	errLiteralSlashesNotREST    = errors.New("source.literal_path_slashes is only valid on a rest interface")
 	errMissingGoogleSDKSource   = errors.New("google_sdk interface requires source.google_sdk")
 	errStaticAuthHeader         = errors.New("static headers must not set Authorization")
 	errInvalidCredTarget        = errors.New("cred_mapping key is not a credential field of the security scheme")
@@ -70,6 +71,9 @@ type ManifestSource struct {
 	OpenAPI      string            `yaml:"openapi"`
 	Client       string            `yaml:"client"`
 	GoogleSDK    string            `yaml:"google_sdk"`
+	// LiteralPathSlashes sends slashes inside path parameters as "/" instead
+	// of "%2F", for APIs that take file paths and reject encoded slashes.
+	LiteralPathSlashes bool `yaml:"literal_path_slashes"`
 }
 
 // ManifestConfigField declares a non-secret configuration parameter.
@@ -223,6 +227,10 @@ func validateSource(iface ManifestInterface) error {
 
 	if len(src.Descriptions) > 0 && iface.Protocol != "graphql" {
 		return fmt.Errorf("interface %q: %w", iface.ID, errDescriptionsNotGraphQL)
+	}
+
+	if src.LiteralPathSlashes && iface.Protocol != "rest" {
+		return fmt.Errorf("interface %q: %w", iface.ID, errLiteralSlashesNotREST)
 	}
 
 	return validateScalars(iface)

@@ -20,3 +20,4 @@ interfaces:
     source:
       openapi: spec/openapi.fixed.json
       client: github.com/yardrail/connectors/egnyte/egnyte/client
+      literal_path_slashes: true
