@@ -238,6 +238,16 @@ func TestManifestGoogleSDKValidation(t *testing.T) {
 	}
 }
 
+func TestManifestLiteralPathSlashesNeedsREST(t *testing.T) {
+	t.Parallel()
+
+	path := writeManifest(t, "connector: {id: fixture, name: Fixture}\ninterfaces:\n  - id: api\n    protocol: graphql\n    auth_method: api_key\n    auth_scope: org\n    source:\n      operations: ops\n      endpoint: https://example.test\n      literal_path_slashes: true\n")
+
+	if _, err := parseManifest(path); !errors.Is(err, errLiteralSlashesNotREST) {
+		t.Fatalf("parseManifest error = %v, want %v", err, errLiteralSlashesNotREST)
+	}
+}
+
 func TestManifestGoogleSDKNeedsSpecFlags(t *testing.T) {
 	t.Parallel()
 

@@ -231,6 +231,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+{{- if literalPathSlashes .RESTIfaces}}
+	"net/url"
+	"strings"
+{{- end}}
 
 	"github.com/yardrail/connectors/connector"
 
@@ -267,7 +271,9 @@ func NewConnector(interfaceID string, creds connector.Credentials, config map[st
 		if httpClient != nil {
 			opts = append(opts, {{clientPkgName $.ClientPkgPath}}.WithHTTPClient(httpClient))
 		}
-
+{{if usesLiteralPathSlashes .}}
+		opts = append(opts, {{clientPkgName $.ClientPkgPath}}.WithRequestEditorFn(literalPathSlashes))
+{{end}}
 		cl, err := {{clientPkgName $.ClientPkgPath}}.NewClientWithResponses(baseURL, opts...)
 		if err != nil {
 			return nil, fmt.Errorf("creating {{.ID}} client: %w", err)
@@ -292,7 +298,7 @@ func NewConnector(interfaceID string, creds connector.Credentials, config map[st
 	}
 }
 
-` + openAPIAccessorsBaseURLTemplate + graphqlEndpointsTemplate + authEditorsTemplate
+` + openAPIAccessorsBaseURLTemplate + graphqlEndpointsTemplate + literalPathSlashesTemplate + authEditorsTemplate
 
 const mixedDispatchSwitchTemplate = `// Dispatch calls the named function using the appropriate protocol.
 func (ic *InterfaceClient) Dispatch(ctx context.Context, fn Function, config map[string]string, inputs json.RawMessage) (any, error) {

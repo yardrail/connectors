@@ -7,6 +7,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
 
 	"github.com/yardrail/connectors/connector"
 
@@ -1010,6 +1012,10 @@ func NewConnector(interfaceID string, creds connector.Credentials, config map[st
 		opts = append(opts, client.WithHTTPClient(httpClient))
 	}
 
+	if interfaceID == "oauth" {
+		opts = append(opts, client.WithRequestEditorFn(literalPathSlashes))
+	}
+
 	cl, err := client.NewClientWithResponses(baseURL, opts...)
 	if err != nil {
 		return nil, fmt.Errorf("creating %s client: %w", interfaceID, err)
@@ -1024,6 +1030,22 @@ func resolveBaseURL(config map[string]string) string {
 	}
 
 	return "https://apidemo.egnyte.com/pubapi"
+}
+
+// literalPathSlashes sends slashes inside path parameters as "/" instead of
+// "%2F". A parameter's leading slash is dropped, since the URL already has one.
+func literalPathSlashes(_ context.Context, req *http.Request) error {
+	raw := strings.ReplaceAll(req.URL.EscapedPath(), "/%2F", "/")
+	raw = strings.ReplaceAll(raw, "%2F", "/")
+
+	path, err := url.PathUnescape(raw)
+	if err != nil {
+		return fmt.Errorf("unescaping request path: %w", err)
+	}
+
+	req.URL.Path, req.URL.RawPath = path, raw
+
+	return nil
 }
 
 func authEditorOauth(creds connector.Credentials) (func(context.Context, *http.Request) error, error) {
